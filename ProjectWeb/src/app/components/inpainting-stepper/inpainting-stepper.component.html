@@ -1,0 +1,322 @@
+<app-chat-label [shouldDisplay]="!showChat && currentStep==2"
+                (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-label>
+
+<div class="overlay">
+  <div class="content-page" [ngClass]="{'isChatDisplayed':showChat}">
+    <div class="stepper-container">
+      <mat-stepper [linear]="true" #stepper style="height: 100%;"
+                   (selectionChange)="onStepSelectionChange($event)">
+
+        <mat-step style="height: 100%;">
+          <ng-template matStepLabel>Preserve Object</ng-template>
+          <div class="step1-container">
+            <div class="step1-image">
+              <canvas #highlightCanvas style="display: none"></canvas>
+              <canvas #canvasEl
+                      (mousedown)="onMouseDown($event)"
+                      (mousemove)="onMouseMove($event)"
+                      (mouseup)="onMouseUp($event)"></canvas>
+
+              <img [src]="imageData" alt="image">
+            </div>
+
+            <div class="step1-footer">
+              <div class="title-step1">Highlight the object you want to keep</div>
+
+              <div class="range-slider">
+                <input class="range-slider__range" type="range" (input)="updateValue($event)" [value]="sliderValue"
+                       min="0"
+                       max="20" [disabled]="resultIsLoading">
+                <span class="range-slider__value">{{ sliderValue }}</span>
+              </div>
+
+              <div class="stroke-size-message">Change stroke size</div>
+
+              <button mat-button class="retake-button firstRetake" [disabled]="resultIsLoading"><i class="bi bi-arrow-counterclockwise"
+                                                          (click)="cleanCanvas(1)"></i>
+              </button>
+<!--              <button mat-button matStepperPrevious class="previous-button"><i-->
+<!--                class="bi bi-arrow-left-circle-fill"></i></button>-->
+              <button mat-button matStepperNext [disabled]="isCanvasEmpty(1)"><i
+                class="bi bi-arrow-right-circle-fill"></i></button>
+            </div>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="secondFormGroup">
+          <form [formGroup]="secondFormGroup">
+            <ng-template matStepLabel>Pick Background Input Mode</ng-template>
+            <div class="step2-container">
+              <div class="title-step2">Background Input Mode</div>
+              <div class="options">
+                <div class="option">
+                  <div class="text-option">
+                    {{step2UploadOptionText}}
+                  </div>
+                  <div class="image-option" id="uploadStepper"
+                       (click)="onClickOption('uploadStepper')">
+                  </div>
+                </div>
+                <input #fileInputStep2 type="file" style="display: none;"
+                       (change)="onFileSelected($event)">
+
+                <div class="option">
+                  <div class="text-option">
+                    Generate Image
+                  </div>
+                  <div class="image-option" id="generateStepper"
+                       (click)="onClickOption('generateStepper')">
+                  </div>
+                </div>
+
+              </div>
+              <button mat-button matStepperPrevious class="previous-button"><i
+                class="bi bi-arrow-left-circle-fill"></i></button>
+              <button mat-button (click)="fromStep2goToNextStep()"
+                      [disabled]="this.selectedId == '' && !this.uploadNewPhoto"><i
+                class="bi bi-arrow-right-circle-fill"></i>
+              </button>
+
+            </div>
+          </form>
+        </mat-step>
+
+        <mat-step [stepControl]="thirdFormGroup">
+          <form [formGroup]="thirdFormGroup">
+            <ng-template matStepLabel>Inpaint Background</ng-template>
+            <ng-container formGroupName="container1"
+                          *ngIf="selectedId!='generateStepper' && (selectedId=='uploadStepper' || shouldKeepStep3)">
+              <div class="step1-container">
+                <div style="display: flex; flex-direction: column; justify-content: center">
+                  <div class="step3-image">
+                    <canvas id="highlightCanvasStep3" style="display: none"></canvas>
+                    <canvas id="canvasElStep3"
+                            (mousedown)="onMouseDown($event)"
+                            (mousemove)="onMouseMove($event)"
+                            (mouseup)="onMouseUp($event)"></canvas>
+
+                    <img [src]="imageDataStep3" alt="image">
+                  </div>
+                  <div class="range-slider" style="margin-top: 3%">
+                    <input class="range-slider__range" type="range" (input)="updateValue($event)"
+                           [value]="sliderValueStep3" min="0"
+                           max="20" [disabled]="resultIsLoading">
+                    <span class="range-slider__value">{{ sliderValueStep3 }}</span>
+                  </div>
+                  <div class="stroke-size-message">Select the stroke and highlight the object that will be removed</div>
+                </div>
+
+                <div class="step1-footer" style="width: 60% !important;">
+                  <div class="title-step1" style="margin-top: 0%; margin-bottom: 10%">Start Inpaint with image</div>
+
+                  <div class="inpaint-image-container">
+                    <div class="header-param">
+                      <div class="header-param-name">
+                        Prompt
+                      </div>
+                      <div class="header-param-icon">
+                        <i class="bi bi-info-circle"
+                           matTooltip="The text description guiding the image generation"></i>
+                      </div>
+                    </div>
+                    <mat-form-field class="textAreaImageInpainting">
+                      <textarea matInput
+                                [required]="true"
+                                placeholder="Describe the background that you want to inpaint"
+                                rows="5"
+                                cols="40"
+                                cdkTextareaAutosize='false'
+                                [formControlName]="'prompt1'"></textarea>
+                      <mat-icon matSuffix
+                                style="width: 28px;height: 28px"
+                                (click)="showChat=!showChat"
+                                matTooltip="Get help writing prompts"><i class="bi bi-robot"></i>
+                      </mat-icon>
+                    </mat-form-field>
+
+
+                    <div class="header-param">
+                      <div class="header-param-name">
+                        Scale
+                      </div>
+                      <div class="header-param-icon">
+                        <i class="bi bi-info-circle"
+                           matTooltip="Controls the amount of text or image conditioning to apply to the model"></i>
+                      </div>
+                    </div>
+                    <div class="param-slider">
+                      <input #strengthInput class="range-slider__range" type="range"
+                             (input)="strengthValue = Number(strengthInput.value)"
+                             [value]="strengthValue" min="0"
+                             step="0.01"
+                             max="1">
+                      <span class="range-slider__value">{{ strengthValue }}</span>
+                    </div>
+                  </div>
+
+                  <button mat-button class="retake-button"
+                          [disabled]="resultIsLoading"
+                          [ngClass]="{'retake-action-isLoading':resultIsLoading || result1!=''}"
+                  ><i class="bi bi-arrow-counterclockwise"
+                      (click)="cleanCanvas(2)"></i>
+
+                  </button>
+                  <button mat-button matStepperPrevious class="previous-button"
+                          [ngClass]="{'prev-step-isLoading':resultIsLoading || result1!=''}"><i
+                    class="bi bi-arrow-left-circle-fill"></i></button>
+                  <button mat-button matStepperNext class="next-step-isLoading" *ngIf="resultIsLoading || result1!=''">
+                    <i
+                      class="bi bi-arrow-right-circle-fill"></i>
+                  </button>
+                  <button mat-button (click)="onInpainting()"
+                          [disabled]="resultIsLoading || isCanvasEmpty(2) || this.thirdFormGroup.invalid"><i
+                    class="bi bi-check-circle-fill"></i>
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container formGroupName="container2" *ngIf="selectedId=='generateStepper'">
+              <div class="step1-container">
+                <div style="display: flex; flex-direction: column; justify-content: center">
+                  <div class="step3-image">
+                    <img [src]="imageData" alt="image">
+                    <img [src]="canvas.toDataURL()" style="opacity: 50%;" alt="image">
+                  </div>
+                  <div class="text-inpaint-label-image">Highlighted object will be kept.</div>
+                </div>
+
+                <div class="step1-footer" style="width: 60% !important;">
+                  <div class="title-step1" style="margin-top: 2%; margin-bottom: 10%;">Start Inpaint with text</div>
+                  <div class="inpaint-image-container" style="height: 100%">
+
+                    <div class="header-param">
+                      <div class="header-param-name">
+                        Model
+                      </div>
+                      <div class="header-param-icon">
+                        <i class="bi bi-info-circle"
+                           matTooltip="The model that is used for generating images"></i>
+                      </div>
+                    </div>
+
+                    <div class="models-container">
+                      <div class="model-container leftM" [ngClass]="{'selected-model':selectedModelId==0}"
+                           (click)="onClickModelOption(0)">
+                        Stable Diffusion XL
+                      </div>
+                      <div class="model-container rightM" [ngClass]="{'selected-model':selectedModelId==1}"
+                           (click)="onClickModelOption(1)">
+                        Stable Diffusion v2
+                      </div>
+                    </div>
+
+                    <div class="header-param">
+                      <div class="header-param-name">
+                        Prompt
+                      </div>
+                      <div class="header-param-icon">
+                        <i class="bi bi-info-circle"
+                           matTooltip="The text description guiding the image generation"></i>
+                      </div>
+                    </div>
+
+                    <mat-form-field class="textAreaImageInpainting">
+                    <textarea matInput
+                              placeholder="Describe the background that you want to inpaint"
+                              rows="5"
+                              cols="40"
+                              [required]="true"
+                              cdkTextareaAutosize='false'
+                              [formControlName]="'prompt2'"></textarea>
+                      <mat-icon matSuffix
+                                style="width: 28px;height: 28px"
+                                (click)="showChat=!showChat"
+                                matTooltip="Get help writing prompts"><i class="bi bi-robot"></i>
+                      </mat-icon>
+                    </mat-form-field>
+
+
+                    <div class="header-param">
+                      <div class="header-param-name">
+                        Strength
+                      </div>
+                      <div class="header-param-icon">
+                        <i class="bi bi-info-circle"
+                           matTooltip="Higher values give the model more leeway to be creative"></i>
+                      </div>
+                    </div>
+                    <div class="param-slider">
+                      <input #strengthInputTextInpainting class="range-slider__range" type="range"
+                             (input)="strengthValueTextInpainting = Number(strengthInputTextInpainting.value)"
+                             [value]="strengthValueTextInpainting" min="0"
+                             step="0.01"
+                             max="1">
+                      <span class="range-slider__value">{{ strengthValueTextInpainting }}</span>
+                    </div>
+
+                  </div>
+
+                  <button mat-button matStepperPrevious class="previous-button"
+                          [ngClass]="{'prev-step-isLoading':resultIsLoading || result1!==''}"><i
+                    class="bi bi-arrow-left-circle-fill"></i></button>
+                  <button mat-button matStepperNext class="next-step-isLoading" *ngIf="resultIsLoading || result1!=''">
+                    <i
+                      class="bi bi-arrow-right-circle-fill"></i>
+                  </button>
+                  <button mat-button (click)="onInpainting()"
+                          [disabled]="resultIsLoading || this.thirdFormGroup.invalid"><i
+                    class="bi bi-check-circle-fill"></i>
+                  </button>
+                </div>
+              </div>
+            </ng-container>
+
+          </form>
+        </mat-step>
+
+        <mat-step>
+          <ng-template matStepLabel>Result</ng-template>
+          <div class="loading-container">
+            <div *ngIf="resultIsLoading" style="margin-top: -20px">
+              <img src="assets/images/loading-generating_2.gif" alt="image1" class="result-image">
+              <div class="generating-text-container">
+                <div>Inpainting</div>
+                <app-dot-animation/>
+              </div>
+
+            </div>
+
+
+            <div *ngIf="!resultIsLoading" class="result-images">
+              <div class="result-image" *ngIf="result1!=''">
+                <app-downloadable-image [image]="result1"/>
+              </div>
+
+              <div class="result-image" *ngIf="result2!=''">
+                <app-downloadable-image [image]="result2"/>
+              </div>
+            </div>
+
+            <button mat-button matStepperPrevious class="previous-button"><i
+              class="bi bi-arrow-left-circle-fill"></i></button>
+            <button mat-button *ngIf="!resultIsLoading" class="restart-inpainting" (click)="onRestartInpainting()"><i
+              class="bi bi-arrow-counterclockwise"></i>
+            </button>
+          </div>
+
+
+        </mat-step>
+
+        <ng-template matStepperIcon="edit">
+          <mat-icon>done</mat-icon>
+        </ng-template>
+      </mat-stepper>
+    </div>
+  </div>
+
+  <div class="chat-assistant" *ngIf="showChat" style="margin-top: 2.5%">
+    <app-chat-assistant [showChat]="showChat"
+                        (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-assistant>
+  </div>
+</div>

@@ -1,0 +1,139 @@
+.overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  height: 100%;
+  padding-top: 5%;
+
+  display: flex;
+  flex-direction: row;
+}
+
+.content-page {
+  height: 100%;
+  width: 80vw;
+  padding-left: 20%;
+}
+
+.isChatDisplayed {
+  padding-left: 7%;
+  display: flex;
+  width: 100vw;
+  justify-content: space-between;
+}
+
+.assistant-parameters-container {
+  margin-top: 1.5%;
+  height: 92.3%;
+  width: 46%;
+  margin-left: 50px;
+}
+
+
+.main-container {
+  margin-top: 2%;
+  height: 91%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: 'ADLaM Display', sans-serif;
+  color: white;
+  font-size: 60px;
+  line-height: 60px;
+}
+
+.options {
+  font-family: 'ADLaM Display', sans-serif;
+  margin-top: 5%;
+  height: 60%;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.option {
+  width: 45%;
+  padding: 1%;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.text-option {
+  color: white;
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  width: 100%;
+  height: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-option {
+  border-radius: 10px;
+  width: 100%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+mat-icon {
+  color: white;
+  cursor: pointer;
+}
+
+.mat-icon-disabled {
+  color: rgba(192, 192, 192, 0.6) !important;
+  cursor: default;
+}
+
+.i-mat-icon {
+  width: 28px;
+  height: 28px
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar-thumb {
+  background: silver;
+  border-radius: 10px;
+}
+
+
+#upload {
+  background-image: url("/assets/images/upload_image.png");
+}
+
+#generate {
+  background-image: url("/assets/images/generate_image_2.png");
+}
+
+#view {
+  background-image: url("/assets/images/view_image_6.png");
+}
+
+#upload:hover, #generate:hover, #view:hover {
+  transform: scale(1.05);
+  border-color: white;
+  box-shadow: 0px 0px 5px white;
+  transition: ease-in 0.2s;
+}
+
+#upload:not(:hover), #generate:not(:hover), #view:not(:hover) {
+  transition: ease-out 0.2s;
+}

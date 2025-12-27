@@ -1,0 +1,50 @@
+.content {
+  text-align: center;
+  color: white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.65);
+  width: 100%;
+  height: 100%;
+  padding-top: 5%;
+}
+
+
+.explore-button {
+  margin-top: 40px;
+  font-size: 30px;
+  border-radius: 50px;
+  padding: 40px;
+  background-color: rgb(255, 255, 255, 0.5);
+  color: black !important;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 7em;
+  font-family: 'ADLaM Display', sans-serif !important;
+}
+
+h3 {
+  margin-bottom: 50px;
+  font-size: 30px;
+  font-family: 'ADLaM Display', sans-serif !important;
+  font-weight: 400;
+  font-style: oblique;
+}
+
+button {
+  font-family: 'ADLaM Display', sans-serif !important;
+  font-size: 1.5em;
+  margin: 0;
+}
+
+button span {
+  color: #ffc100;
+}

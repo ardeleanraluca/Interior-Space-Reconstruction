@@ -1,0 +1,12 @@
+Flask
+Flask-Cors
+Flask-Migrate
+Flask-SQLAlchemy
+marshmallow
+marshmallow-sqlalchemy
+openai==1.35.7
+opencv-python
+pillow
+requests
+requests-file
+SQLAlchemy

@@ -1,0 +1,82 @@
+<app-chat-label [shouldDisplay]="!showChat && !showParameters"
+                (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-label>
+<div class="overlay">
+  <div class="content-page" [ngClass]="{'isChatDisplayed':showChat || showParameters}">
+    <div class="main-container">
+      <div class="title">Embark on Your</div>
+      <div class="title">Dream Space Journey</div>
+      <div class="options">
+        <div class="option">
+          <div class="text-option">
+            Upload Image
+          </div>
+          <div class="image-option" id="upload" (click)=" fileInput.click();onClickGenerateOption('upload')">
+          </div>
+        </div>
+        <input #fileInput type="file" style="display: none;" (change)="onFileSelected($event)">
+
+        <div class="option">
+          <div class="text-option">
+            Generate Image
+          </div>
+          <div class="image-option" id="generate" (click)="onClickGenerateOption('generate')">
+          </div>
+        </div>
+
+        <div class="option">
+          <div class="text-option">
+            View your designs
+          </div>
+          <div class="image-option" id="view" (click)="navigateToDesigns()">
+          </div>
+        </div>
+      </div>
+
+      <mat-form-field style="width: 100%;">
+         <textarea matInput
+                   [disabled]="this.selectedId !== 'generate'"
+                   [(ngModel)]="prompt"
+                   autocomplete="off"
+                   placeholder="Enter a brief description of the image you'd like to see"
+                   (keydown.enter)=sendMessage($event)
+                   rows="1"
+                   cols="40"
+                   [cdkAutosizeMaxRows]="3"
+                   cdkTextareaAutosize='true'>
+            </textarea>
+        <mat-icon matSuffix
+                  class="i-mat-icon"
+                  [ngClass]="{'mat-icon-disabled':this.selectedId!='generate'}"
+                  (click)="onClickParameters()"
+                  [matTooltipDisabled]="this.selectedId!='generate'"
+                  matTooltip="Configure generating parameters"><i class="bi bi-sliders"></i>
+        </mat-icon>
+        <mat-icon matSuffix
+                  class="i-mat-icon"
+                  [ngClass]="{'mat-icon-disabled':this.selectedId!='generate'}"
+                  (click)="onClickChat()"
+                  [matTooltipDisabled]="this.selectedId!='generate'"
+                  matTooltip="Get help writing prompts"><i class="bi bi-robot"></i>
+        </mat-icon>
+        <mat-icon matSuffix [ngClass]="{'mat-icon-disabled':this.selectedId!='generate'}"
+                  class="i-mat-icon"
+                  [matTooltipDisabled]="this.selectedId!='generate'"
+                  (click)="sendMessage($event)"
+                  matTooltip="Generate"><i class="bi bi-magic"></i>
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="assistant-parameters-container" *ngIf="showChat">
+      <app-chat-assistant [showChat]="showChat"
+                          (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-assistant>
+    </div>
+    <div class="assistant-parameters-container" *ngIf="showParameters" style="margin-top: 0.2%;">
+      <app-generator-parameters (shouldDisplayParameters)="receiveShouldDisplayParameters($event)"
+                                (updateParameters)="updateReceivedParameter($event)"/>
+
+    </div>
+  </div>
+</div>
+
+

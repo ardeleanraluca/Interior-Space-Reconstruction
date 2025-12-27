@@ -1,0 +1,74 @@
+<div class="overlay">
+  <div class=" content">
+    <h1 class="title">Register</h1>
+
+    <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" ngNativeValidate autocomplete="off">
+      <mat-form-field class="text-field">
+        <i matPrefix class="bi bi-person-fill icon-form"></i>
+        <mat-label>Full Name</mat-label>
+        <input matInput
+               placeholder="Enter your full name"
+               [required]="true"
+               [formControlName]="'name'">
+        <mat-error *ngIf="signUpForm.get('name')?.invalid">{{getErrorMessageName()}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="text-field">
+        <i matIconPrefix class="bi bi-envelope-at-fill icon-form"></i>
+        <mat-label>Email</mat-label>
+        <input matInput
+               placeholder="Enter your email"
+               [required]="true"
+               [formControlName]="'email'">
+        <mat-error *ngIf="signUpForm.get('email')?.invalid">{{getErrorMessageEmail()}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="text-field">
+        <i matIconPrefix class="bi bi-lock-fill icon-form"></i>
+        <mat-label>Password</mat-label>
+        <input matInput
+               placeholder="Enter your password"
+               [required]="true"
+               id="signup-password"
+               [type]="hidePassword ? 'password' : 'text'"
+               [formControlName]="'password'">
+        <button
+          type="button"
+          mat-icon-button
+          matSuffix
+          (click)="hidePassword = !hidePassword"
+          [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hidePassword">
+          <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="signUpForm.get('password')?.invalid">{{getErrorMessagePassword()}}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="text-field">
+        <i matIconPrefix class="bi bi-lock-fill icon-form"></i>
+        <mat-label>Repeat Password</mat-label>
+        <input matInput
+               placeholder="Repeat your password"
+               [required]="true"
+               id="signup-repeatPassword"
+               [type]="hideRepeatPassword ? 'password' : 'text'"
+               [formControlName]="'repeatPassword'">
+        <button
+          type="button"
+          mat-icon-button
+          matSuffix
+          (click)="hideRepeatPassword = !hideRepeatPassword"
+          [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hideRepeatPassword">
+          <mat-icon>{{hideRepeatPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="signUpForm.get('repeatPassword')?.invalid">{{getErrorMessageRepeatPassword()}}</mat-error>
+      </mat-form-field>
+
+      <div>
+        <button type="submit" mat-button class="login-button" [disabled]="this.signUpForm.invalid">Sign up</button>
+      </div>
+    </form>
+    <span>Already have an account? <a routerLink="/login" class="link-signup">Log in here</a></span>
+  </div>
+</div>

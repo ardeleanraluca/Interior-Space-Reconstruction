@@ -1,0 +1,47 @@
+.image-container-downloadable {
+  position: relative;
+}
+
+.image-container-downloadable:hover{
+  cursor: pointer;
+}
+
+.generated-image-class {
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.image-container-downloadable .download-icon {
+  opacity: 0;
+  position: absolute;
+  top: 10px;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+.image-container-downloadable:hover .download-icon {
+  opacity: 1;
+}
+
+.image-container-downloadable .exchange-images {
+  opacity: 0;
+  position: absolute;
+  top: 10px;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+.image-container-downloadable:hover .exchange-images {
+  opacity: 1;
+}
+

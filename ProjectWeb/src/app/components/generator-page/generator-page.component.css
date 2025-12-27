@@ -1,0 +1,232 @@
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  height: 100%;
+  padding-top: 5%;
+
+  display: flex;
+  flex-direction: row;
+  /*overflow-y: auto;*/
+}
+
+.content-page {
+  height: 100%;
+  width: 90vw;
+  padding-left: 10%;
+  /*transition: .4s linear;*/
+}
+
+.generator-container-chat {
+  /*background-color: red;*/
+  margin-top: 2%;
+  height: 90.2%;
+  width: 100%;
+}
+
+.assistant-parameters-container {
+  /*background-color: red;*/
+  margin-top: 2%;
+  height: 91%;
+  width: 45%;
+  margin-left: 50px
+}
+
+.isChatDisplayed {
+  width: 100%;
+  padding-left: 3%;
+  display: flex;
+  justify-content: space-evenly;
+  /*padding-left: 2%;*/
+  /*background-color: red;*/
+}
+
+.generated-images {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.generated-image-container {
+  width: 20%;
+  height: 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 10px 25px 45px;
+}
+
+.isLoading {
+  display: none;
+}
+
+.generated-image {
+  z-index: 1;
+  width: 100%;
+  height: 80%;
+  border-radius: 20px;
+  display: block;
+}
+
+.inpainting-button {
+  width: 150px;
+  height: 42px;
+  background-color: #ffd758;
+  margin-top: 15px;
+}
+
+
+.generator-chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  width: 100%;
+  background: transparent;
+  /*border: 2px solid rgba(255, 255, 255, 0.5);*/
+  border-radius: 10px;
+
+  z-index: 1;
+  height: 100%;
+  /*transition: .4s linear;*/
+
+  /*backdrop-filter: blur(1px);*/
+
+}
+
+.generator-messages {
+  overflow-y: auto;
+  margin-bottom: 2%;
+  height: 100%;
+}
+
+.generator-messages::-webkit-scrollbar {
+  width: 0px;
+  background: transparent; /* make scrollbar transparent */
+}
+
+
+.generator-send-message {
+  max-height: 200px;
+  margin-bottom: -8px;
+}
+
+.generator-header-message {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: 10px;
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.generator-profile-image {
+  border-radius: 20px;
+  width: 25px;
+  height: 25px;
+  background-size: cover;
+  background-position: center;
+  background-image: url("/assets/images/AI_Generated_Image_chatbot_icon.png");
+  margin-right: 10px;
+}
+
+.generator-profile-icon {
+  border-radius: 20px;
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.generator-profile-name {
+  font-size: 22px;
+  width: 90%;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.generator-user-massage {
+  margin-bottom: 25px;
+  margin-left: 45px;
+  margin-right: 10px;
+  font-size: 18px
+}
+
+.generator-user-massage i {
+  cursor: pointer;
+}
+
+.generator-massage-param {
+  margin-bottom: 5px;
+  margin-left: 45px;
+  margin-right: 10px;
+  font-size: 18px
+}
+
+mat-icon {
+  color: white;
+  cursor: pointer;
+}
+
+.mat-icon-disabled {
+  color: rgba(192, 192, 192, 0.6) !important;
+  cursor: default;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar-thumb {
+  background: silver;
+  border-radius: 10px;
+}
+
+.no-generated-images {
+  font-family: 'ADLaM Display', sans-serif;
+  color: white;
+  font-size: 3.5rem;
+  line-height: 5rem;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  display: flex;
+  height: 100%;
+}
+
+.no-generated-images mat-icon {
+  color: #ffd758;
+  font-size: 3.5rem;
+  width: fit-content;
+  height: fit-content;
+}
+
+.no-generated-images p {
+  color: white;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.generating-text-container {
+  font-family: 'ADLaM Display', sans-serif;
+  color: white;
+  margin-top: -40px;
+  margin-left: -90px;
+  font-size: 20px;
+  text-align: center;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}

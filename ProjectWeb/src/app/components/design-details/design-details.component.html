@@ -1,0 +1,115 @@
+<div class="overlay">
+  <div class="content-page">
+    <div class="title">Design Details</div>
+
+    <div class='primar-container' *ngIf="isLoading">
+      <div class="loading-text-container">
+        Loading
+        <app-dot-animation/>
+      </div>
+    </div>
+
+    <div class="primar-container" *ngIf="!isLoading">
+      <div class="init-image-container">
+        <app-downloadable-image [image]="base64+inpaintingDetails.initial_image!"
+                                [secondImage]="inpaintingDetails.isTextInpaint!?null:base64+inpaintingDetails.source_image"
+                                [width]="'95%'"
+                                [height]="'100%'"
+                                [downloadIconRight]="'20px'"
+                                [swapIconRight]="'80px'"
+                                [borderRadius]="'20px 20px 0px 0px'"
+                                (changedImage)="getChangedImage($event,0)"/>
+        <div class="design-text center-text">
+          <p [ngClass]="{'increased-line':imageValueInit!=0 || inpaintingDetails.initial_image_prompt==null}">
+            {{imageValueInit == 0 ? (inpaintingDetails.initial_image_prompt == null ? 'Initial uploaded image' : 'Initial generated image')
+            : 'New image used for extract background'}}
+          </p>
+          <div *ngIf="imageValueInit==0 && inpaintingDetails.initial_image_prompt!=null"
+               [matTooltip]="inpaintingDetails.initial_image_prompt">
+            {{inpaintingDetails.initial_image_prompt}}
+          </div>
+        </div>
+      </div>
+
+      <div class="right-images-container">
+        <div class="masks-and-inpaint-method-container">
+          <div class="image-with-text-container" *ngIf="inpaintingDetails.isTextInpaint==false">
+            <div class="image-container">
+              <app-downloadable-image
+                [image]=" base64+inpaintingDetails.extracted_object"
+                [secondImage]="base64+inpaintingDetails.kept_object_mask"
+                (changedImage)="getChangedImage($event,1)"
+                [width]="'100%'"
+                [height]="'100%'"
+                [borderRadius]="'10px 10px 0px 0px'"/>
+            </div>
+            <div class="text-container center-text">
+              {{(imageValueFirstCard == 0 ? 'Extracted Object' : 'Object Mask')}}
+            </div>
+          </div>
+
+
+          <div class="text-container-model center-text" *ngIf="inpaintingDetails.isTextInpaint==true">
+            Text Inpainting
+            with  {{inpaintingDetails.text_inpainting_model ? 'Stable Diffusion XL model' : 'Stable Diffusion v2 model'}}
+          </div>
+
+          <div class="image-with-text-container">
+            <div class="image-container">
+              <app-downloadable-image [image]="inpaintingDetails.isTextInpaint?
+                                                        base64+inpaintingDetails.kept_object_mask:
+                                                        base64+inpaintingDetails.extracted_background"
+                                      [secondImage]="inpaintingDetails.isTextInpaint?
+                                                        base64+inpaintingDetails.replaceable_background_mask:
+                                                        base64+inpaintingDetails.removed_background_mask"
+                                      (changedImage)="getChangedImage($event,2)"
+                                      [width]="'100%'"
+                                      [height]="'100%'"
+                                      [borderRadius]="'10px 10px 0px 0px'"/>
+            </div>
+            <div class="text-container center-text">
+              {{inpaintingDetails.isTextInpaint ? (imageValueSecondCard == 0 ? 'Kept Object Mask' : 'Background Mask')
+              : (imageValueSecondCard == 0 ? 'Extracted Background' : 'Background Mask')}}
+            </div>
+          </div>
+
+          <div class="image-with-text-container">
+            <div class="prompt-container center-text">
+              <div [matTooltip]="inpaintingDetails.prompt!">
+                {{inpaintingDetails.prompt!}}
+              </div>
+            </div>
+
+            <div class="text-container center-text">
+              Inpainting Prompt
+            </div>
+          </div>
+        </div>
+
+        <div class="results-container">
+          <div class="results-title">
+            Inpainting Results
+            <p>with strength: {{inpaintingDetails.strength}}</p>
+          </div>
+          <div class='result-image'>
+            <app-downloadable-image [image]="base64 + inpaintingDetails.result_image1"
+                                    [width]="'100%'"
+                                    [height]="'100%'"
+                                    [borderRadius]="'10px 10px 0px 0px'"
+            />
+          </div>
+
+          <div class='result-image'>
+            <app-downloadable-image [image]="base64+inpaintingDetails.result_image2"
+                                    [width]="'100%'"
+                                    [height]="'100%'"
+                                    [borderRadius]="'10px 10px 10px 0px'"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<div class="parameters">
+  <mat-icon
+    class="close-icon"
+    (click)="shouldDisplayParametersPanel(false)">close
+  </mat-icon>
+  <div class="title-param">
+    <h1> Parameters </h1>
+    <i class="bi bi-arrow-clockwise" (click)="updateParameters.emit(initParameters);"
+       matTooltip="Reset Values"></i>
+  </div>
+  <div class="parameters-container">
+
+    <div class="header-param">
+      <div class="header-param-name">
+        Negative Prompt
+      </div>
+      <div class="header-param-icon">
+        <i class="bi bi-info-circle"
+           matTooltip="Specifies features to avoid in generated images"></i>
+      </div>
+    </div>
+    <mat-form-field style="width: 98%; margin-top: 10px" appearance="fill">
+      <textarea matInput
+                (input)="updateValue($event,0)"
+                [(ngModel)]="parameters.negative_prompt"
+                autocomplete="off"
+                placeholder="Enter a prompt"
+                rows="1"
+                cols="40"
+                [cdkAutosizeMaxRows]="3"
+                cdkTextareaAutosize='true'>
+      </textarea>
+
+    </mat-form-field>
+
+
+    <div class="header-param">
+      <div class="header-param-name">
+        Number of Images
+      </div>
+      <div class="header-param-icon">
+        <i class="bi bi-info-circle"
+           matTooltip="Sets the number of images to generate"></i>
+      </div>
+    </div>
+    <div class="param-slider">
+      <input class="range-slider__range slider" type="range" (input)="updateValue($event,1)"
+             [value]="parameters.number_of_images" min="1"
+             max="4">
+      <span class="range-slider__value slide-value">{{ parameters.number_of_images }}</span>
+    </div>
+
+    <div class="header-param">
+      <div class="header-param-name">
+        Strength
+      </div>
+      <div class="header-param-icon">
+        <i class="bi bi-info-circle"
+           matTooltip="Higher values give the model more leeway to be creative"></i>
+      </div>
+    </div>
+    <div class="param-slider">
+      <input class="range-slider__range slider" type="range" (input)="updateValue($event,2)"
+             [value]="parameters.strength" min="0"
+             step="0.01"
+             max="1">
+      <span class="range-slider__value slide-value">{{ parameters.strength }}</span>
+    </div>
+
+    <div class="header-param">
+      <div class="header-param-name">
+        Steps
+      </div>
+      <div class="header-param-icon">
+        <i class="bi bi-info-circle"
+           matTooltip="Determines the number of refinement steps"></i>
+      </div>
+    </div>
+    <div class="param-slider">
+      <input class="range-slider__range slider" type="range" (input)="updateValue($event,3)"
+             [value]="parameters.steps" min="0"
+             max="100">
+      <span class="range-slider__value slide-value">{{ parameters.steps }}</span>
+    </div>
+
+    <div class="header-param">
+      <div class="header-param-name">
+        Seed
+      </div>
+      <div class="header-param-icon">
+        <i class="bi bi-info-circle"
+           matTooltip="Controls randomness; using the same seed produces identical images"></i>
+      </div>
+    </div>
+    <mat-form-field style="width: 98%; margin-top: 10px" appearance="fill">
+      <input matInput autocomplete="off" (input)="updateValue($event,4)" [value]="parameters.seed">
+    </mat-form-field>
+  </div>
+</div>

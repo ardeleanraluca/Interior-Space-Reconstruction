@@ -1,0 +1,23 @@
+.chat-label {
+  border-radius: 10px 0 0 10px;
+  height: 150px;
+  width: 50px;
+  background-color: #ffd758;
+  right: 0;
+  top: 200px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  z-index: 200;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.chat-label:hover{
+  background-color: rgba(252, 209, 75, 0.8)
+}

@@ -1,0 +1,138 @@
+.assistant-chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  width: 100%;
+  background: transparent;
+  border-radius: 10px;
+  z-index: 1;
+  height: 100%;
+  transition: .2s linear;
+}
+
+.close-icon {
+  margin-top: 10px;
+  margin-left: 93%;
+}
+
+.close-icon:hover, .new-chat-icon:hover, mat-icon:hover {
+  cursor: pointer;
+}
+
+.assistant-messages {
+  overflow-y: hidden;
+  height: 100%;
+  border-left: 1px solid silver;
+  border-top: 1px solid silver;
+  border-right: 1px solid silver;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  margin: 0
+}
+
+mat-icon {
+  color: white;
+}
+
+
+h1 {
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+
+.messages {
+  border-top: 2px solid silver;
+  overflow-y: auto;
+  margin-bottom: 5%;
+  height: 80%;
+}
+
+.messages::-webkit-scrollbar, textarea::-webkit-scrollbar {
+  width: 5px;
+}
+
+.messages::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb {
+  background: silver;
+  border-radius: 10px;
+}
+
+.send-message {
+  height: 10.5%;
+}
+
+.header-message {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  /*align-items: center;*/
+  margin-left: 10px;
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+.first-message {
+  margin-top: 10px !important;
+}
+
+.profile-image {
+  border-radius: 20px;
+  width: 35px;
+  height: 35px;
+  background-size: cover;
+  background-position: center;
+  background-image: url("/assets/images/AI_Generated_Image_chatbot_icon.png");
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+.profile-icon {
+  border-radius: 20px;
+  width: 35px;
+  height: 35px;
+  margin-right: 10px;
+  font-size: 24px;
+}
+
+.generator-message {
+  font-size: 17px;
+  max-width: 80%;
+  margin-bottom: 2%;
+
+  background-color: rgba(192, 192, 192, 0.15);
+  padding: 12px;
+  border-radius: 20px 20px 20px 20px;
+  margin-left: -5px;
+}
+
+.generator-message p {
+  margin: 0;
+}
+
+.user-message {
+  margin-top: 10px;
+  margin-right: 3px;
+  font-size: 17px;
+  background-color: #ffdf77;
+  color: black;
+  float: right !important;
+  padding: 10px;
+  border-radius: 20px 2px 20px 20px;
+  max-width: 75%;
+  align-self: flex-end;
+}
+
+.new-chat-icon {
+  margin-left: 3%;
+  font-size: 24px;
+}
+
+.mat-icon-disabled {
+  color: rgba(192, 192, 192, 0.6) !important;
+  cursor: default;
+}

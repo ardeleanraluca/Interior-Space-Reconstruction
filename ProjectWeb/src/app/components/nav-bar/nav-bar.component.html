@@ -1,0 +1,31 @@
+<div class="nav-content">
+  <a routerLink="home" class="logo-container"></a>
+
+  <div class="middle-container">
+    <div routerLink="generator" class="item-middle-container item-link" [ngClass]="{'active':isActive('/generator')}">
+      Generate
+    </div>
+    <div routerLink="start-inpainting" class="item-middle-container item-link"
+         [ngClass]="{'active':isActive('/inpainting','/start-inpainting')}">Inpaint
+    </div>
+    <div routerLink="designs" class="item-middle-container item-link"
+         [ngClass]="{'active':isActiveForDesigns('/designs')}">All
+      Designs
+    </div>
+  </div>
+  <div class="sessions-container">
+    <div routerLink="my-designs" class="item-session-container item-link"
+         [ngClass]="{'active':isActiveForDesigns('/my-designs')}"
+         *ngIf="isLogged">My Designs
+    </div>
+    <div routerLink="home" class="item-session-container item-link" *ngIf="isLogged" (click)="onLogOut()">Log Out
+    </div>
+
+    <div routerLink="register" class="item-session-container item-link" [ngClass]="{'active':isActive('/register')}"
+         *ngIf="!isLogged">Register
+    </div>
+    <div routerLink="login" class="item-session-container item-link" [ngClass]="{'active':isActive('/login')}"
+         *ngIf="!isLogged">Login
+    </div>
+  </div>
+</div>

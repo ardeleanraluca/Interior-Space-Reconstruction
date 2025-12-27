@@ -1,0 +1,17 @@
+<div class="image-container-downloadable" (click)="openImage()"
+     [style.width]="width"
+     [style.height]="height">
+  <img class="generated-image-class"
+       [style.border-radius]="borderRadius"
+       [src]="image">
+  <i class="bi bi-download download-icon"
+     (click)="downloadImage(); $event.stopPropagation();"
+     [style.right]="downloadIconRight"
+     matTooltip="Download"></i>
+
+  <i class="bi bi-arrow-repeat exchange-images"
+     (click)="exchangeImages(); $event.stopPropagation();"
+     *ngIf="secondImage!=null"
+     [style.right]="swapIconRight"
+     matTooltip="Switch image"></i>
+</div>

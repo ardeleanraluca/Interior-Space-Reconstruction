@@ -1,0 +1,225 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+}
+
+html {
+  --mdc-filled-text-field-input-text-color: white;
+  --mdc-filled-text-field-focus-label-text-color: white;
+  --mdc-filled-text-field-hover-label-text-color: white;
+  --mdc-filled-text-field-input-text-placeholder-color: rgba(192, 192, 192, 0.8);
+  --mat-form-field-disabled-input-text-placeholder-color: rgba(192, 192, 192, 0.4);
+  --mdc-filled-text-field-disabled-label-text-color: #797777;
+  --mdc-filled-text-field-label-text-color: white;
+  --mdc-filled-text-field-disabled-input-text-color: rgba(255, 255, 255, 0.5);
+  --mdc-text-button-disabled-label-text-color: rgba(0, 0, 0, 0.5);
+
+  --mdc-snackbar-container-color: #ffd758;
+  --mdc-snackbar-supporting-text-color: black;
+  --mat-snack-bar-button-color: black;
+
+  --mdc-plain-tooltip-container-color: #ffdf77;
+  --mdc-plain-tooltip-supporting-text-color: #000000;
+  --mdc-plain-tooltip-supporting-text-size: 13px;
+  --mdc-plain-tooltip-supporting-text-weight: 400;
+}
+
+.mdc-tooltip__surface {
+  max-width: 300px !important;
+}
+
+.mdc-text-field {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 10px !important;
+}
+
+.assistant-send-message .mdc-text-field {
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+}
+
+.mdc-text-field--focused {
+  border-radius: 10px !important;
+  outline: none;
+  border-color: white !important;
+  box-shadow: 0 0 5px white;
+  caret-color: transparent !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before,
+.mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after,
+.mdc-text-field--filled .mdc-line-ripple::before,
+.mdc-text-field--filled .mdc-line-ripple::after {
+  border-bottom: none !important;
+  border-radius: 0 !important;
+}
+
+.mat-horizontal-stepper-header-container {
+  background-color: silver !important;
+  height: 50px;
+}
+
+.mat-step-header {
+  height: 50px !important;
+}
+
+.cdk-focused, .cdk-mouse-focused {
+  border: none !important;
+  outline: none !important;
+}
+
+
+.mat-step-icon-selected, .mat-step-icon-state-edit {
+  background-color: #ffd758 !important;
+  color: black !important;
+}
+
+
+mat-label {
+  font-size: 20px !important;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'ADLaM Display', sans-serif
+}
+
+input[type=password]::-ms-reveal,
+input[type=password]::-ms-clear {
+  display: none !important;
+}
+
+.range-slider {
+  margin: 60px 0 0 0;
+}
+
+.range-slider {
+  width: 100%;
+}
+
+.range-slider__range {
+  -webkit-appearance: none;
+  width: calc(100% - (73px));
+  height: 10px;
+  border-radius: 5px;
+  background: #d7dcdf;
+  outline: none;
+  padding: 0;
+  margin: 0;
+}
+
+.range-slider__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fcc000;
+  cursor: pointer;
+  -webkit-transition: background 0.15s ease-in-out;
+  transition: background 0.15s ease-in-out;
+}
+
+.range-slider__range::-webkit-slider-thumb:hover {
+  background: rgb(236, 201, 63);
+}
+
+.range-slider__range:active::-webkit-slider-thumb {
+  background: rgb(236, 201, 63);
+}
+
+.range-slider__range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffd758;
+  cursor: pointer;
+  -moz-transition: background 0.15s ease-in-out;
+  transition: background 0.15s ease-in-out;
+}
+
+.range-slider__range::-moz-range-thumb:hover {
+  background: rgb(236, 201, 63);
+}
+
+.range-slider__range:active::-moz-range-thumb {
+  background: rgb(236, 201, 63);
+}
+
+.range-slider__value {
+  display: inline-block;
+  position: relative;
+  width: 60px;
+  color: black;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 3px;
+  background: #ffd758;
+  padding: 5px 10px;
+  margin-left: 8px;
+}
+
+.range-slider__value:after {
+  position: absolute;
+  top: 8px;
+  left: -7px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-right: 7px solid #ffd758;
+  border-bottom: 7px solid transparent;
+  content: "";
+}
+
+::-moz-range-track {
+  background: #d7dcdf;
+  border: 0;
+}
+
+input::-moz-focus-inner,
+input::-moz-focus-outer {
+  border: 0;
+}
+
+mat-dialog-container {
+  outline: none;
+  border-color: white;
+  box-shadow: 0px 0px 5px 3px silver;
+  border-radius: 10px;
+  color: white;
+}
+
+
+.mdc-dialog__surface {
+  outline: none;
+  border-color: white;
+  box-shadow: 0px 0px 7px 5px white;
+  border-radius: 10px !important;
+  color: white;
+}
+
+.mat-mdc-dialog-surface.mdc-dialog__surface {
+  border-radius: 10px !important;
+}
+
+.cdk-overlay-backdrop.cdk-overlay-backdrop-showing {
+  backdrop-filter: blur(10px) !important;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  appearance: none !important;
+  -webkit-text-fill-color: white !important; /* Text color */
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+

@@ -1,0 +1,117 @@
+.parameters {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: white;
+  width: 100%;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+
+  z-index: 1;
+  height: 100%;
+  padding: 0 9%;
+  margin-bottom: 23px;
+}
+
+.title-param {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: center;
+}
+
+.title-param i {
+  font-size: 30px;
+  margin-top: 10px;
+  margin-left: 10px;
+}
+
+.title-param i:hover {
+  cursor: pointer;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mat-mdc-form-field-textarea-control::-webkit-scrollbar-thumb {
+  background: silver;
+  border-radius: 10px;
+}
+
+
+.close-icon {
+  margin-left: 95%;
+  margin-top: 20px;
+  margin-bottom: -20px;
+}
+
+.close-icon:hover {
+  cursor: pointer;
+}
+
+.parameters h1 {
+  margin-top: 6%;
+  font-weight: bold;
+}
+
+.parameters-container {
+  border-top: 2px solid white;
+  padding-top: 10px;
+  margin-bottom: 5%;
+  height: 85%;
+  overflow-y: auto;
+}
+
+.parameters-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.parameters-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.parameters-container::-webkit-scrollbar-thumb {
+  margin-right: -10px;
+  background: silver;
+  border-radius: 10px;
+}
+
+
+.header-param {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 16px;
+  margin-right: 5px;
+}
+
+.header-param-icon {
+  margin-left: 10px;
+}
+
+.header-param-title {
+  font-size: 14px;
+  width: 70%;
+  font-weight: bold;
+}
+
+.slider {
+  height: 5px !important;
+}
+
+.slide-value {
+  line-height: 16px !important;
+}
+
+.param-slider {
+  width: 100%;
+  margin: 10px 0 20px 0;
+}

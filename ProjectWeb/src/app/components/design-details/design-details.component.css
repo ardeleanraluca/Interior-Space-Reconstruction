@@ -1,0 +1,235 @@
+.overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  height: 100%;
+  padding-top: 5%;
+  display: flex;
+  flex-direction: row;
+}
+
+.content-page {
+  font-family: 'ADLaM Display', sans-serif;
+  height: 100%;
+  width: 98vw;
+  padding-left: 3%;
+  transition: .2s linear;
+}
+
+.title {
+  color: white;
+  font-size: 60px;
+  text-align: center;
+  line-height: 60px;
+}
+
+.design-text {
+  padding: 1% 3%;
+  color: white;
+  width: 95%;
+  height: 20%;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-right: 1px solid silver;
+  border-left: 1px solid silver;
+  border-bottom: 1px solid silver;
+  border-bottom-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  font-size: 24px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.design-text div {
+  font-size: 18px;
+  width: 100%;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  max-height: 100%;
+  white-space: normal;
+}
+
+.increased-line {
+  line-height: 30px;
+}
+
+img {
+  border-radius: 10px 10px 0 0;
+}
+
+div {
+  color: white;
+}
+
+.primar-container {
+  height: 85%;
+  display: flex;
+  flex-direction: row;
+  margin-top: 20px;
+  border-radius: 10px
+}
+
+.init-image-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 35%;
+}
+
+.init-image-container app-downloadable-image {
+  height: 100%;
+  width: 100%;
+}
+
+.right-images-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 70%;
+  margin-left: 5%;
+}
+
+.masks-and-inpaint-method-container {
+  margin-bottom: 1%;
+  width: 100%;
+  height: 53.3%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between
+}
+
+.image-with-text-container {
+  border-radius: 10px;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid silver;
+}
+
+.text-container-model {
+  text-align: center;
+  line-height: 50px;
+  font-size: 30px;
+  border-radius: 10px;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.image-container {
+  width: 100%;
+  height: 80%;
+}
+
+.prompt-container {
+  width: 100%;
+  height: 80%;
+  padding: 15px;
+}
+
+.prompt-container div {
+  padding: 0 !important;
+  -webkit-line-clamp: 5;
+}
+
+.image-container app-downloadable-image {
+  width: 100%;
+  height: 100%
+}
+
+.image-container div, .prompt-container div {
+  padding: 2%;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 11;
+  max-height: 100%;
+  font-size: 18px;
+  font-style: italic;
+  white-space: normal;
+}
+
+.text-container {
+  overflow: hidden;
+  width: 100%;
+  height: 20%;
+  max-height: 20%;
+  padding: 3px 7px;
+  font-size: 24px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+
+.text-container p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 3;
+  max-height: 100%;
+  font-size: 16px;
+  font-style: italic;
+  white-space: normal;
+}
+
+.center-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.results-container {
+  width: 100%;
+  height: 45%;
+  justify-content: space-between;
+  display: flex;
+  border: 1px solid silver;
+  border-radius: 10px
+}
+
+.results-title {
+  height: 100%;
+  width: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 48px;
+  line-height: 40px;
+  text-align: center
+}
+
+.results-title p {
+  margin: 0;
+  line-height: 60px;
+  font-size: 22px !important;
+}
+
+.result-image {
+  height: 100%;
+  width: 30%;
+}
+
+.loading-text-container {
+  font-size: 30px;
+  font-family: 'ADLaM Display', sans-serif;
+  color: white;
+  margin-top: -60px;
+  text-align: center;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}

@@ -1,0 +1,33 @@
+<div class="overlay">
+  <div class="content-page">
+
+    <div class='no-generated-images' *ngIf="isLoading">
+      <div class="loading-text-container-design">
+        Loading
+        <app-dot-animation/>
+      </div>
+    </div>
+
+    <div class='no-generated-images' *ngIf="inpaintings.length==0 && !isLoading">
+      <mat-icon>photo_filter</mat-icon>
+      <span>{{url == 'designes' ? 'There are no designs created yet.' : 'You haven\'t created any designes yet.'}}</span>
+      <div *ngIf="url == 'designes'">Be the first!</div>
+      <p>{{url == 'designes' ? 'Navigate to the inpainting tab and start creating custom interior design photos.' : 'To get started, navigate to the inpainting tab and begin creating your custom interior design photos.'}}</p>
+
+    </div>
+
+    <div class="title" *ngIf="inpaintings.length!=0 && !isLoading">All Designs</div>
+    <div class="designs" *ngIf="inpaintings.length!=0 && !isLoading">
+      <div class="design" *ngFor="let inpainting of inpaintings"
+           (click)="viewDetails(inpainting.id!, inpainting.isTextInpaint!)">
+        <div class="photos-container">
+          <img [src]="inpainting.initial_image" class="initial-photo">
+          <div class="result-photos">
+            <img [src]="inpainting.result_image1" class="result-photo">
+            <img [src]="inpainting.result_image2" class="result-photo">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

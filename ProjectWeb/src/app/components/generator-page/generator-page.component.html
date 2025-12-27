@@ -1,0 +1,111 @@
+<app-chat-label [shouldDisplay]="!showChat && !showParameters"
+                (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-label>
+<div class="overlay">
+  <div class="content-page" [ngClass]="{'isChatDisplayed':showChat || showParameters}">
+    <div class="generator-container-chat">
+      <div class="generator-chat">
+        <div #messagesContainer class="generator-messages">
+          <div class='no-generated-images' *ngIf="messages.length==0">
+            <mat-icon>photo_filter</mat-icon>
+            You haven't created any images yet.
+            <p>Start generating by describing the image you want in the text area.
+            <p>If you’re out of ideas, try the prompt assistant chat on the right.
+          </div>
+          <div *ngFor="let message of messages">
+            <div *ngIf="!message.isGenerator">
+              <div class="generator-header-message">
+                <div class="generator-profile-icon">
+                  <i class="bi bi-text-wrap"></i>
+                </div>
+                <div class="generator-profile-name">
+                  Prompt
+                </div>
+              </div>
+              <p class="generator-user-massage">{{message.prompt}} &nbsp; &nbsp; <i class="bi bi-pencil-square"
+                                                                                    (click)="populateValues(message)"
+                                                                                    *ngIf="!isLoading"></i></p>
+            </div>
+
+            <div *ngIf="message.isGenerator">
+              <div class="generator-header-message">
+
+                <div class="generator-profile-icon">
+                  <i class="bi bi-stars"></i>
+                </div>
+                <div class="generator-profile-name">
+                  Wallscape Generator
+                </div>
+              </div>
+              <div class="generated-images">
+                <div class="generated-image-container" *ngIf="message.images?.length==0">
+                  <img src="assets/images/loading-generating_2.gif" width="170"
+                       height="170" style="margin-top: -40px; margin-left: -150px">
+                  <div class="generating-text-container">
+                    <div>Generating</div>
+                    <app-dot-animation [size]="7"
+                                       [radius]="4"/>
+                  </div>
+                </div>
+
+                <div class="generated-image-container" *ngFor="let img of message.images"
+                     [ngClass]="{'isLoading':message.images?.length==0}">
+                  <app-downloadable-image [image]="img"/>
+                  <button mat-button class="inpainting-button" (click)="startInpaint(img, message.prompt!)">Inpaint this
+                    photo
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="generator-send-message">
+          <mat-form-field style="width: 100%;">
+            <textarea matInput
+                      [(ngModel)]="prompt"
+                      [disabled]="isLoading"
+                      autocomplete="off"
+                      [placeholder]="isLoading?'When the previous generation is finished you can enter another brief description of the image you\'d like to see':'Enter a brief description of the image you\'d like to see'"
+                      (keydown.enter)=sendMessage($event)
+                      rows="1"
+                      cols="40"
+                      [cdkAutosizeMaxRows]="3"
+                      cdkTextareaAutosize='true'>
+            </textarea>
+            <mat-icon matSuffix style="width: 28px;height: 28px"
+                      (click)="onClickParam()"
+                      [matTooltipDisabled]="isLoading"
+                      matTooltip="Configure generating parameters"><i class="bi bi-sliders"></i>
+            </mat-icon>
+            <mat-icon matSuffix
+                      style="width: 28px;height: 28px"
+                      (click)="onClickChat()"
+                      [matTooltipDisabled]="isLoading"
+                      matTooltip="Get help writing prompts"><i class="bi bi-robot"></i>
+            </mat-icon>
+            <mat-icon matSuffix
+                      style="width: 28px;height: 28px"
+                      [ngClass]="{'mat-icon-disabled':isLoading}"
+                      matTooltip="Generate"
+                      [matTooltipDisabled]="isLoading"
+                      (click)="sendMessage($event)"><i class="bi bi-magic"></i>
+            </mat-icon>
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+    <div class="assistant-parameters-container" *ngIf="showChat">
+      <app-chat-assistant [showChat]="showChat"
+                          (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-assistant>
+    </div>
+    <div class="assistant-parameters-container" *ngIf="showParameters" style="margin-top: 0.9%;">
+      <app-generator-parameters
+        [parameters]="parameters"
+        (shouldDisplayParameters)="receiveShouldDisplayParameters($event)"
+        (updateParameters)="updateReceivedParameter($event)"/>
+    </div>
+  </div>
+</div>
+

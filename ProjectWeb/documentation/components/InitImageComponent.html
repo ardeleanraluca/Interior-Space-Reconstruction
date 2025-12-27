@@ -1,0 +1,1652 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-web documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-web documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  InitImageComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/init-image/init-image.component.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-init-image</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>RouterLink</code>
+                            <code>MatFormField</code>
+                            <code>MatInput</code>
+                            <code>MatIcon</code>
+                            <code>MatHint</code>
+                            <code>MatLabel</code>
+                            <code>MatButton</code>
+                            <code>MatSuffix</code>
+                            <code>NgIf</code>
+                            <code>NgClass</code>
+                            <code>MatTooltip</code>
+                            <code>CdkTextareaAutosize</code>
+                            <code>MatToolbar</code>
+                                <code><a href="../components/ChatLabelComponent.html" target="_self" >ChatLabelComponent</a></code>
+                                <code><a href="../components/ChatComponent.html" target="_self" >ChatComponent</a></code>
+                                <code><a href="../components/ChatAssistantComponent.html" target="_self" >ChatAssistantComponent</a></code>
+                            <code>ReactiveFormsModule</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./init-image.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./init-image.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Protected</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#event" >event</a>
+                            </li>
+                            <li>
+                                <a href="#generatorForm" >generatorForm</a>
+                            </li>
+                            <li>
+                                <a href="#noImages" >noImages</a>
+                            </li>
+                            <li>
+                                <a href="#options" >options</a>
+                            </li>
+                            <li>
+                                <a href="#selectedId" >selectedId</a>
+                            </li>
+                            <li>
+                                <a href="#showChat" >showChat</a>
+                            </li>
+                            <li>
+                                <a href="#showParameters" >showParameters</a>
+                            </li>
+                            <li>
+                                <a href="#steps" >steps</a>
+                            </li>
+                            <li>
+                                <a href="#strength" >strength</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#initForm" >initForm</a>
+                            </li>
+                            <li>
+                                <a href="#navigateToDesigns" >navigateToDesigns</a>
+                            </li>
+                            <li>
+                                <a href="#onClickChat" >onClickChat</a>
+                            </li>
+                            <li>
+                                <a href="#onClickGenerateOption" >onClickGenerateOption</a>
+                            </li>
+                            <li>
+                                <a href="#onClickParameters" >onClickParameters</a>
+                            </li>
+                            <li>
+                                <a href="#onFileSelected" >onFileSelected</a>
+                            </li>
+                            <li>
+                                <a href="#receiveShouldDisplayChat" >receiveShouldDisplayChat</a>
+                            </li>
+                            <li>
+                                <a href="#sendMessage" >sendMessage</a>
+                            </li>
+                            <li>
+                                <a href="#updateValue" >updateValue</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#shouldDisplayChatLabelEvent" >shouldDisplayChatLabelEvent</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(router: Router, generatorStorage: <a href="../injectables/GeneratorMessagesService.html" target="_self">GeneratorMessagesService</a>, generatorService: <a href="../injectables/GeneratorService.html" target="_self">GeneratorService</a>, imageService: <a href="../injectables/ImageService.html" target="_self">ImageService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/init-image/init-image.component.ts:57</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>router</td>
+
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+
+                                                    <td>
+                                                            No
+                                                    </td>
+
+                                                </tr>
+                                                <tr>
+                                                        <td>generatorStorage</td>
+
+                                                        <td>
+                                                                        <code><a href="../injectables/GeneratorMessagesService.html" target="_self" >GeneratorMessagesService</a></code>
+                                                        </td>
+
+                                                    <td>
+                                                            No
+                                                    </td>
+
+                                                </tr>
+                                                <tr>
+                                                        <td>generatorService</td>
+
+                                                        <td>
+                                                                        <code><a href="../injectables/GeneratorService.html" target="_self" >GeneratorService</a></code>
+                                                        </td>
+
+                                                    <td>
+                                                            No
+                                                    </td>
+
+                                                </tr>
+                                                <tr>
+                                                        <td>imageService</td>
+
+                                                        <td>
+                                                                        <code><a href="../injectables/ImageService.html" target="_self" >ImageService</a></code>
+                                                        </td>
+
+                                                    <td>
+                                                            No
+                                                    </td>
+
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="shouldDisplayChatLabelEvent"></a>
+                        <b>shouldDisplayChatLabelEvent</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/init-image/init-image.component.ts:57</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-methods">
+
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initForm"></a>
+                    <span class="name">
+                        <span ><b>initForm</b></span>
+                        <a href="#initForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>initForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="navigateToDesigns"></a>
+                    <span class="name">
+                        <span ><b>navigateToDesigns</b></span>
+                        <a href="#navigateToDesigns"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>navigateToDesigns()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onClickChat"></a>
+                    <span class="name">
+                        <span ><b>onClickChat</b></span>
+                        <a href="#onClickChat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onClickChat()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onClickGenerateOption"></a>
+                    <span class="name">
+                        <span ><b>onClickGenerateOption</b></span>
+                        <a href="#onClickGenerateOption"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onClickGenerateOption()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:99</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onClickParameters"></a>
+                    <span class="name">
+                        <span ><b>onClickParameters</b></span>
+                        <a href="#onClickParameters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onClickParameters()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFileSelected"></a>
+                    <span class="name">
+                        <span ><b>onFileSelected</b></span>
+                        <a href="#onFileSelected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFileSelected(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="147"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:147</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="receiveShouldDisplayChat"></a>
+                    <span class="name">
+                        <span ><b>receiveShouldDisplayChat</b></span>
+                        <a href="#receiveShouldDisplayChat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>receiveShouldDisplayChat(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="77"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendMessage"></a>
+                    <span class="name">
+                        <span ><b>sendMessage</b></span>
+                        <a href="#sendMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendMessage()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="172"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:172</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateValue"></a>
+                    <span class="name">
+                        <span ><b>updateValue</b></span>
+                        <a href="#updateValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateValue(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="163"
+                                    class="link-to-prism">src/app/components/init-image/init-image.component.ts:163</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="event"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>event</b></span>
+                        <a href="#event"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>event</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="207" class="link-to-prism">src/app/components/init-image/init-image.component.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generatorForm"></a>
+                    <span class="name">
+                        <span ><b>generatorForm</b></span>
+                        <a href="#generatorForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/init-image/init-image.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="noImages"></a>
+                    <span class="name">
+                        <span ><b>noImages</b></span>
+                        <a href="#noImages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/init-image/init-image.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="options"></a>
+                    <span class="name">
+                        <span ><b>options</b></span>
+                        <a href="#options"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;upload&#x27;, &#x27;generate&#x27;, &#x27;view&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/init-image/init-image.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedId"></a>
+                    <span class="name">
+                        <span ><b>selectedId</b></span>
+                        <a href="#selectedId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/init-image/init-image.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showChat"></a>
+                    <span class="name">
+                        <span ><b>showChat</b></span>
+                        <a href="#showChat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/init-image/init-image.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showParameters"></a>
+                    <span class="name">
+                        <span ><b>showParameters</b></span>
+                        <a href="#showParameters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/init-image/init-image.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="steps"></a>
+                    <span class="name">
+                        <span ><b>steps</b></span>
+                        <a href="#steps"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>25</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/init-image/init-image.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="strength"></a>
+                    <span class="name">
+                        <span ><b>strength</b></span>
+                        <a href="#strength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>8</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/init-image/init-image.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component, EventEmitter, OnChanges, Output, SimpleChanges} from &#x27;@angular/core&#x27;;
+import {Router, RouterLink} from &quot;@angular/router&quot;;
+import {MatFormField, MatHint, MatLabel, MatSuffix} from &quot;@angular/material/form-field&quot;;
+import {MatInput} from &quot;@angular/material/input&quot;;
+import {MatIcon} from &quot;@angular/material/icon&quot;;
+import {MatButton} from &quot;@angular/material/button&quot;;
+import {NgClass, NgIf} from &quot;@angular/common&quot;;
+import {MatTooltip} from &quot;@angular/material/tooltip&quot;;
+import {ImageService} from &quot;../../services/image.service&quot;;
+import {CdkTextareaAutosize} from &quot;@angular/cdk/text-field&quot;;
+import {MatToolbar} from &quot;@angular/material/toolbar&quot;;
+import {ChatLabelComponent} from &quot;../chat-label/chat-label.component&quot;;
+import {ChatComponent} from &quot;../chat/chat.component&quot;;
+import {ChatAssistantComponent} from &quot;../chat-assistant/chat-assistant.component&quot;;
+import {FormControl, FormGroup, ReactiveFormsModule} from &quot;@angular/forms&quot;;
+import {GeneratorMessagesService} from &quot;../../services/generatorMessages.service&quot;;
+import {GeneratorService} from &quot;../../services/Generator.service&quot;;
+
+@Component({
+  selector: &#x27;app-init-image&#x27;,
+  standalone: true,
+  imports: [
+    RouterLink,
+    MatFormField,
+    MatInput,
+    MatIcon,
+    MatHint,
+    MatLabel,
+    MatButton,
+    MatSuffix,
+    NgIf,
+    NgClass,
+    MatTooltip,
+    CdkTextareaAutosize,
+    MatToolbar,
+    ChatLabelComponent,
+    ChatComponent,
+    ChatAssistantComponent,
+    ReactiveFormsModule
+  ],
+  templateUrl: &#x27;./init-image.component.html&#x27;,
+  styleUrl: &#x27;./init-image.component.css&#x27;
+})
+export class InitImageComponent {
+
+  showChat: boolean &#x3D; false;
+  showParameters: boolean &#x3D; false;
+  options: string[] &#x3D; [&#x27;upload&#x27;, &#x27;generate&#x27;, &#x27;view&#x27;];
+  selectedId: string &#x3D; &#x27;&#x27;;
+
+  noImages: number &#x3D; 1;
+  strength: number &#x3D; 8;
+  steps: number &#x3D; 25;
+
+  generatorForm: FormGroup;
+
+  @Output() shouldDisplayChatLabelEvent &#x3D; new EventEmitter&lt;boolean&gt;();
+
+  constructor(private router: Router,
+              private generatorStorage: GeneratorMessagesService,
+              private generatorService: GeneratorService,
+              private imageService: ImageService,) {
+    this.initForm();
+  }
+
+  initForm() {
+    this.generatorForm &#x3D; new FormGroup({
+      prompt: new FormControl({value: &#x27;&#x27;, disabled: true}),
+      negative_prompt: new FormControl(&#x27;&#x27;),
+      num_images_per_prompt: new FormControl(this.noImages),
+      strength: new FormControl(&#x27;&#x27;),
+      steps: new FormControl({value: &#x27;&#x27;, disabled: false}),
+      seed: new FormControl({value: &#x27;&#x27;, disabled: false}),
+    });
+  }
+
+  receiveShouldDisplayChat(value: boolean) {
+    this.showChat &#x3D; value;
+  }
+
+
+  onClickParameters() {
+    if (this.selectedId !&#x3D; &#x27;generate&#x27;) {
+      return;
+    }
+
+    this.showChat &#x3D; false;
+    this.showParameters &#x3D; !this.showParameters;
+  }
+
+  onClickChat() {
+    if (this.selectedId !&#x3D; &#x27;generate&#x27;) {
+      return;
+    }
+    this.showParameters &#x3D; false;
+    this.showChat &#x3D; !this.showChat;
+  }
+
+  onClickGenerateOption() {
+    const divElement &#x3D; document.getElementById(&#x27;generate&#x27;);
+    if (divElement) {
+      if (this.selectedId &#x3D;&#x3D; &#x27;generate&#x27;) {
+        this.selectedId &#x3D; &#x27;&#x27;;
+        divElement.style.border &#x3D; &quot;none&quot;;
+      } else {
+        this.selectedId &#x3D; &#x27;generate&#x27;;
+        divElement.style.border &#x3D; &quot;4px solid #ffd758&quot;;
+      }
+    }
+
+    const promptFormControl &#x3D; this.generatorForm.get(&#x27;prompt&#x27;);
+    if (promptFormControl &amp;&amp; this.selectedId &#x3D;&#x3D; &#x27;generate&#x27;) {
+      promptFormControl.enable();
+    } else promptFormControl?.disable();
+
+  }
+
+  // onClickOption(id: string) {
+  //   const divElement &#x3D; document.getElementById(id);
+  //   if (divElement) {
+  //     if (this.selectedId &#x3D;&#x3D; id) {
+  //       this.selectedId &#x3D; &#x27;&#x27;;
+  //       divElement.style.border &#x3D; &quot;none&quot;;
+  //     } else {
+  //       this.selectedId &#x3D; id;
+  //       divElement.style.border &#x3D; &quot;4px solid orange&quot;;
+  //     }
+  //   }
+  //   this.options.forEach((option: string) &#x3D;&gt; {
+  //     if (option !&#x3D; id) {
+  //       const divElem &#x3D; document.getElementById(option);
+  //       if (divElem) {
+  //         divElem.style.border &#x3D; &quot;none&quot;;
+  //       }
+  //     }
+  //   })
+  //
+  //   if (id &#x3D;&#x3D; &#x27;view&#x27;) {
+  //     this.router.navigate([&#x27;/spaces&#x27;])
+  //   }
+  // }
+
+  navigateToDesigns() {
+    this.router.navigate([&#x27;/designs&#x27;])
+  }
+
+  onFileSelected(event: any) {
+    if (event.target.files) {
+      const file &#x3D; event.target.files[0];
+
+      const reader &#x3D; new FileReader();
+      reader.onload &#x3D; () &#x3D;&gt; {
+        const imageURL &#x3D; reader.result as string;
+        this.imageService.setImageData(imageURL);
+
+        this.router.navigate([&#x27;/inpainting&#x27;], {state: {fromAllowedPage: true}});
+      }
+      reader.readAsDataURL(file)
+    }
+
+  }
+
+  updateValue(event: any, index: number) {
+    if (index &#x3D;&#x3D; 1)
+      this.noImages &#x3D; event.target.value!
+    else if (index &#x3D;&#x3D; 2)
+      this.strength &#x3D; event.target.value!;
+    else if (index &#x3D;&#x3D; 3)
+      this.steps &#x3D; event.target.value!;
+  }
+
+  sendMessage() {
+    const formData &#x3D; this.generatorForm.value
+    if (formData.prompt.trim() !&#x3D; &#x27;&#x27;) {
+
+      const message &#x3D; {
+        isGenerator: false,
+        prompt: formData.prompt,
+        num_images_per_prompt: formData.num_images_per_prompt
+      }
+      this.generatorStorage.addMessage(message)
+
+      let generator_response &#x3D; {
+        isGenerator: true,
+        images: []
+      }
+      this.generatorStorage.addMessage(generator_response)
+
+      this.generatorService.generate_images(message).pipe().subscribe(response &#x3D;&gt; {
+        const generated_images &#x3D; response[&#x27;image&#x27;].map((img: string) &#x3D;&gt; &#x27;data:image/jpeg;base64,&#x27; + img);
+        const message &#x3D; {
+          isGenerator: true,
+          prompt: formData.prompt,
+          images: generated_images
+        }
+        this.generatorStorage.removeLast()
+        this.generatorStorage.addMessage(message)
+      })
+
+      this.selectedId &#x3D; &#x27;&#x27;;
+      this.router.navigate([&#x27;/generator&#x27;])
+
+    }
+  }
+
+
+  protected readonly event &#x3D; event;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;app-chat-label [shouldDisplay]&#x3D;&quot;!showChat &amp;&amp; !showParameters&quot;
+                (shouldDisplayChatEvent)&#x3D;&quot;receiveShouldDisplayChat($event)&quot;&gt;&lt;/app-chat-label&gt;
+&lt;div class&#x3D;&quot;overlay&quot;&gt;
+  &lt;div class&#x3D;&quot;content-page&quot; [ngClass]&#x3D;&quot;{&#x27;isChatDisplayed&#x27;:showChat || showParameters}&quot;&gt;
+    &lt;div class&#x3D;&quot;main-container&quot;&gt;
+      &lt;div class&#x3D;&quot;title&quot;&gt;Embark on Your&lt;/div&gt;
+      &lt;div class&#x3D;&quot;title&quot;&gt;Dream Space Journey&lt;/div&gt;
+      &lt;div class&#x3D;&quot;options&quot;&gt;
+        &lt;div class&#x3D;&quot;option&quot;&gt;
+          &lt;div class&#x3D;&quot;text-option&quot;&gt;
+            Upload Image
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;image-option&quot; id&#x3D;&quot;upload&quot; (click)&#x3D;&quot; fileInput.click();&quot;&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;input #fileInput type&#x3D;&quot;file&quot; style&#x3D;&quot;display: none;&quot; (change)&#x3D;&quot;onFileSelected($event)&quot;&gt;
+
+        &lt;div class&#x3D;&quot;option&quot;&gt;
+          &lt;div class&#x3D;&quot;text-option&quot;&gt;
+            Generate Image
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;image-option&quot; id&#x3D;&quot;generate&quot; (click)&#x3D;&quot;onClickGenerateOption()&quot;&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;option&quot;&gt;
+          &lt;div class&#x3D;&quot;text-option&quot;&gt;
+            View your designs
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;image-option&quot; id&#x3D;&quot;view&quot; (click)&#x3D;&quot;navigateToDesigns()&quot;&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!--    &lt;div class&#x3D;&quot; prompt-input
+          &quot;&gt;--&gt;
+      &lt;!--      &lt;input class&#x3D;&quot;prompt&quot;&gt;--&gt;
+      &lt;!--      &lt;i class&#x3D;&quot;bi bi-send-fill icon&quot;&gt;&lt;/i&gt;--&gt;
+
+      &lt;!--    &lt;/div&gt;--&gt;
+
+      &lt;mat-form-field style&#x3D;&quot;width: 100%;&quot; [formGroup]&#x3D;&quot;generatorForm&quot;&gt;
+        &lt;input matInput autocomplete&#x3D;&quot;off&quot;
+               [formControlName]&#x3D;&quot;&#x27;prompt&#x27;&quot;
+               placeholder&#x3D;&quot;Enter a brief description of the image you&#x27;d like to see&quot; (keyup.enter)&#x3D;sendMessage()&gt;
+        &lt;mat-icon matSuffix
+                  class&#x3D;&quot;i-mat-icon&quot;
+                  [ngClass]&#x3D;&quot;{&#x27;mat-icon-disabled&#x27;:this.selectedId!&#x3D;&#x27;generate&#x27;}&quot;
+                  (click)&#x3D;&quot;onClickParameters()&quot;
+                  matTooltip&#x3D;&quot;Fine tune&quot;&gt;&lt;i class&#x3D;&quot;bi bi-sliders&quot;&gt;&lt;/i&gt;
+        &lt;/mat-icon&gt;
+        &lt;mat-icon matSuffix
+                  class&#x3D;&quot;i-mat-icon&quot;
+                  [ngClass]&#x3D;&quot;{&#x27;mat-icon-disabled&#x27;:this.selectedId!&#x3D;&#x27;generate&#x27;}&quot;
+                  (click)&#x3D;&quot;onClickChat()&quot;
+                  matTooltip&#x3D;&quot;Get help writing prompts&quot;&gt;&lt;i class&#x3D;&quot;bi bi-robot&quot;&gt;&lt;/i&gt;
+        &lt;/mat-icon&gt;
+        &lt;mat-icon matSuffix [ngClass]&#x3D;&quot;{&#x27;mat-icon-disabled&#x27;:this.selectedId!&#x3D;&#x27;generate&#x27;}&quot;&gt;send&lt;/mat-icon&gt;
+      &lt;/mat-form-field&gt;
+
+      &lt;!--    &lt;mat-form-field style&#x3D;&quot;width: 100%;&quot;&gt;--&gt;
+      &lt;!--      &lt;mat-label&gt;Prompt&lt;/mat-label&gt;--&gt;
+      &lt;!--      &lt;textarea matInput--&gt;
+      &lt;!--                [disabled]&#x3D;&quot;selectedId!&#x3D;&#x27;generate&#x27;&quot;--&gt;
+      &lt;!--                placeholder&#x3D;&quot;Enter a prompt&quot;--&gt;
+      &lt;!--                rows&#x3D;&quot;1&quot;--&gt;
+      &lt;!--                cols&#x3D;&quot;40&quot;--&gt;
+      &lt;!--                cdkTextareaAutosize&#x3D;&#x27;false&#x27;&gt;&lt;/textarea&gt;--&gt;
+      &lt;!--      &lt;mat-icon matSuffix--&gt;
+      &lt;!--                (click)&#x3D;&quot;showChat&#x3D;!showChat&quot;--&gt;
+      &lt;!--                matTooltip&#x3D;&quot;Get help writing prompts&quot;&gt;chat-label--&gt;
+      &lt;!--      &lt;/mat-icon&gt;--&gt;
+      &lt;!--      &lt;mat-icon matSuffix&gt;send&lt;/mat-icon&gt;--&gt;
+      &lt;!--    &lt;/mat-form-field&gt;--&gt;
+    &lt;/div&gt;
+
+
+    &lt;div class&#x3D;&quot;assistant-parameters-container&quot; *ngIf&#x3D;&quot;showChat&quot;&gt;
+      &lt;app-chat-assistant [showChat]&#x3D;&quot;showChat&quot;
+                          (shouldDisplayChatEvent)&#x3D;&quot;receiveShouldDisplayChat($event)&quot;&gt;&lt;/app-chat-assistant&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;assistant-parameters-container&quot; *ngIf&#x3D;&quot;showParameters&quot; style&#x3D;&quot;margin-top: 0.5%&quot; [formGroup]&#x3D;&quot;generatorForm&quot;&gt;
+      &lt;div class&#x3D;&quot;parameters&quot; *ngIf&#x3D;&quot;showParameters&quot;&gt;
+        &lt;mat-icon
+          style&#x3D;&quot;margin-left: 95%; margin-top: 20px; margin-bottom: -20px&quot;
+          (click)&#x3D;&quot;showParameters&#x3D;false&quot;&gt;close
+        &lt;/mat-icon&gt;
+        &lt;h1&gt; Parameters&lt;/h1&gt;
+        &lt;div class&#x3D;&quot;parameters-container&quot;&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Negative Prompt
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;mat-form-field style&#x3D;&quot;width: 98%; margin-top: 10px&quot; appearance&#x3D;&quot;fill&quot;&gt;
+            &lt;input matInput autocomplete&#x3D;&quot;off&quot; placeholder&#x3D;&quot;Enter a prompt&quot;&gt;
+          &lt;/mat-form-field&gt;
+
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Number of Images
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;param-slider&quot;&gt;
+            &lt;input class&#x3D;&quot;range-slider__range slider&quot; type&#x3D;&quot;range&quot; (input)&#x3D;&quot;updateValue($event,1)&quot;
+                   [formControlName]&#x3D;&quot;&#x27;num_images_per_prompt&#x27;&quot;
+                   [value]&#x3D;&quot;noImages&quot; min&#x3D;&quot;0&quot;
+                   max&#x3D;&quot;4&quot;&gt;
+            &lt;span class&#x3D;&quot;range-slider__value slide-value&quot;&gt;{{ noImages }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Strength
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;param-slider&quot;&gt;
+            &lt;input class&#x3D;&quot;range-slider__range slider&quot; type&#x3D;&quot;range&quot; (input)&#x3D;&quot;updateValue($event,2)&quot;
+                   [value]&#x3D;&quot;strength&quot; min&#x3D;&quot;0&quot;
+                   max&#x3D;&quot;20&quot;&gt;
+            &lt;span class&#x3D;&quot;range-slider__value slide-value&quot;&gt;{{ strength }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Steps
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;param-slider&quot;&gt;
+            &lt;input class&#x3D;&quot;range-slider__range slider&quot; type&#x3D;&quot;range&quot; (input)&#x3D;&quot;updateValue($event,3)&quot;
+                   [value]&#x3D;&quot;steps&quot; min&#x3D;&quot;0&quot;
+                   max&#x3D;&quot;20&quot;&gt;
+            &lt;span class&#x3D;&quot;range-slider__value slide-value&quot;&gt;{{ steps }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Seed
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;mat-form-field style&#x3D;&quot;width: 98%; margin-top: 10px&quot; appearance&#x3D;&quot;fill&quot;&gt;
+            &lt;input matInput autocomplete&#x3D;&quot;off&quot;&gt;
+          &lt;/mat-form-field&gt;
+
+
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><app-chat-label [shouldDisplay]="!showChat && !showParameters"                (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-label><div class="overlay">  <div class="content-page" [ngClass]="{\'isChatDisplayed\':showChat || showParameters}">    <div class="main-container">      <div class="title">Embark on Your</div>      <div class="title">Dream Space Journey</div>      <div class="options">        <div class="option">          <div class="text-option">            Upload Image          </div>          <div class="image-option" id="upload" (click)=" fileInput.click();">          </div>        </div>        <input #fileInput type="file" style="display: none;" (change)="onFileSelected($event)">        <div class="option">          <div class="text-option">            Generate Image          </div>          <div class="image-option" id="generate" (click)="onClickGenerateOption()">          </div>        </div>        <div class="option">          <div class="text-option">            View your designs          </div>          <div class="image-option" id="view" (click)="navigateToDesigns()">          </div>        </div>      </div>      <!--    <div class=" prompt-input          ">-->      <!--      <input class="prompt">-->      <!--      <i class="bi bi-send-fill icon"></i>-->      <!--    </div>-->      <mat-form-field style="width: 100%;" [formGroup]="generatorForm">        <input matInput autocomplete="off"               [formControlName]="\'prompt\'"               placeholder="Enter a brief description of the image you\'d like to see" (keyup.enter)=sendMessage()>        <mat-icon matSuffix                  class="i-mat-icon"                  [ngClass]="{\'mat-icon-disabled\':this.selectedId!=\'generate\'}"                  (click)="onClickParameters()"                  matTooltip="Fine tune"><i class="bi bi-sliders"></i>        </mat-icon>        <mat-icon matSuffix                  class="i-mat-icon"                  [ngClass]="{\'mat-icon-disabled\':this.selectedId!=\'generate\'}"                  (click)="onClickChat()"                  matTooltip="Get help writing prompts"><i class="bi bi-robot"></i>        </mat-icon>        <mat-icon matSuffix [ngClass]="{\'mat-icon-disabled\':this.selectedId!=\'generate\'}">send</mat-icon>      </mat-form-field>      <!--    <mat-form-field style="width: 100%;">-->      <!--      <mat-label>Prompt</mat-label>-->      <!--      <textarea matInput-->      <!--                [disabled]="selectedId!=\'generate\'"-->      <!--                placeholder="Enter a prompt"-->      <!--                rows="1"-->      <!--                cols="40"-->      <!--                cdkTextareaAutosize=\'false\'></textarea>-->      <!--      <mat-icon matSuffix-->      <!--                (click)="showChat=!showChat"-->      <!--                matTooltip="Get help writing prompts">chat-label-->      <!--      </mat-icon>-->      <!--      <mat-icon matSuffix>send</mat-icon>-->      <!--    </mat-form-field>-->    </div>    <div class="assistant-parameters-container" *ngIf="showChat">      <app-chat-assistant [showChat]="showChat"                          (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-assistant>    </div>    <div class="assistant-parameters-container" *ngIf="showParameters" style="margin-top: 0.5%" [formGroup]="generatorForm">      <div class="parameters" *ngIf="showParameters">        <mat-icon          style="margin-left: 95%; margin-top: 20px; margin-bottom: -20px"          (click)="showParameters=false">close        </mat-icon>        <h1> Parameters</h1>        <div class="parameters-container">          <div class="header-param">            <div class="header-param-name">              Negative Prompt            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <mat-form-field style="width: 98%; margin-top: 10px" appearance="fill">            <input matInput autocomplete="off" placeholder="Enter a prompt">          </mat-form-field>          <div class="header-param">            <div class="header-param-name">              Number of Images            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <div class="param-slider">            <input class="range-slider__range slider" type="range" (input)="updateValue($event,1)"                   [formControlName]="\'num_images_per_prompt\'"                   [value]="noImages" min="0"                   max="4">            <span class="range-slider__value slide-value">{{ noImages }}</span>          </div>          <div class="header-param">            <div class="header-param-name">              Strength            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <div class="param-slider">            <input class="range-slider__range slider" type="range" (input)="updateValue($event,2)"                   [value]="strength" min="0"                   max="20">            <span class="range-slider__value slide-value">{{ strength }}</span>          </div>          <div class="header-param">            <div class="header-param-name">              Steps            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <div class="param-slider">            <input class="range-slider__range slider" type="range" (input)="updateValue($event,3)"                   [value]="steps" min="0"                   max="20">            <span class="range-slider__value slide-value">{{ steps }}</span>          </div>          <div class="header-param">            <div class="header-param-name">              Seed            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <mat-form-field style="width: 98%; margin-top: 10px" appearance="fill">            <input matInput autocomplete="off">          </mat-form-field>        </div>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ChatAssistantComponent', 'selector': 'app-chat-assistant'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'ChatLabelComponent', 'selector': 'app-chat-label'},{'name': 'DesignDetailsComponent', 'selector': 'app-design-details'},{'name': 'DesignsComponent', 'selector': 'app-designs'},{'name': 'DownloadableImageComponent', 'selector': 'app-downloadable-image'},{'name': 'GeneratorPageComponent', 'selector': 'app-generator-page'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'ImageModalComponent', 'selector': 'app-image-modal'},{'name': 'InitImageComponent', 'selector': 'app-init-image'},{'name': 'InitImageComponent2', 'selector': 'app-init-image'},{'name': 'InpaintingStepperComponent', 'selector': 'app-inpainting-stepper'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MenuComponent', 'selector': 'app-menu'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'RegisterComponent', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'InitImageComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'InitImageComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,60 @@
+<div class="assistant-chat" *ngIf="showChat">
+  <div class="assistant-messages">
+    <mat-icon class="close-icon" (click)="shouldDisplayChat(false)">close</mat-icon>
+    <h1> Wallscape Assistant <i class="bi bi-plus-circle-fill new-chat-icon" matTooltip="Start a new conversation"
+                                (click)="newConversation()"></i>
+    </h1>
+
+    <div class="messages" #gptMessagesContainer>
+      <div>
+        <div class="header-message first-message">
+          <div class="profile-image">
+            .
+          </div>
+          <div class="generator-message">
+            <p>Hey! </p>
+            <p>I can assist you in visualizing your dream space.</p>
+            <p>Just let me know the type of room and style you're thinking of, and I’ll take care of the rest.</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngFor="let message of messages" style="display: flex; flex-direction: column;">
+        <div>
+          <div class="header-message" *ngIf="message.isGpt">
+            <div class="profile-image">
+              .
+            </div>
+            <div class="generator-message">
+              <app-dot-animation [padding]="0" *ngIf="message.message==''"/>
+              <p *ngIf="message.message!='' ">{{message.message}}</p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="user-message" *ngIf="!message.isGpt">{{message.message}}</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="assistant-send-message">
+    <mat-form-field style="width: 100%;">
+       <textarea matInput
+                 [disabled]="isLoading"
+                 [(ngModel)]="message"
+                 (keydown.enter)=sendMessage($event)
+                 autocomplete="off"
+                 placeholder="Enter a brief description of the image you'd like to see"
+                 rows="1"
+                 cols="40"
+                 [cdkAutosizeMaxRows]="3"
+                 cdkTextareaAutosize="true"></textarea>
+      <mat-icon matSuffix [ngClass]="{'mat-icon-disabled':isLoading}"
+                [matTooltipDisabled]="this.isLoading"
+                matTooltip="Send">send
+      </mat-icon>
+    </mat-form-field>
+  </div>
+</div>

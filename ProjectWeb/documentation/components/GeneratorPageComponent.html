@@ -1,0 +1,1583 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>project-web documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">project-web documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  GeneratorPageComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/components/generator-page/generator-page.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-generator-page</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>RouterLink</code>
+                            <code>MatFormField</code>
+                            <code>MatInput</code>
+                            <code>MatIcon</code>
+                            <code>MatHint</code>
+                            <code>MatLabel</code>
+                            <code>MatButton</code>
+                            <code>MatSuffix</code>
+                            <code>NgIf</code>
+                            <code>NgClass</code>
+                            <code>MatTooltip</code>
+                                <code><a href="../components/ChatComponent.html" target="_self" >ChatComponent</a></code>
+                                <code><a href="../components/ChatLabelComponent.html" target="_self" >ChatLabelComponent</a></code>
+                                <code><a href="../components/ChatAssistantComponent.html" target="_self" >ChatAssistantComponent</a></code>
+                                <code><a href="../components/DownloadableImageComponent.html" target="_self" >DownloadableImageComponent</a></code>
+                            <code>NgForOf</code>
+                            <code>ReactiveFormsModule</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./generator-page.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./generator-page.component.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#containerRef" >containerRef</a>
+                            </li>
+                            <li>
+                                <a href="#generatorForm" >generatorForm</a>
+                            </li>
+                            <li>
+                                <a href="#image" >image</a>
+                            </li>
+                            <li>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <a href="#messages" >messages</a>
+                            </li>
+                            <li>
+                                <a href="#noImages" >noImages</a>
+                            </li>
+                            <li>
+                                <a href="#showChat" >showChat</a>
+                            </li>
+                            <li>
+                                <a href="#showParameters" >showParameters</a>
+                            </li>
+                            <li>
+                                <a href="#steps" >steps</a>
+                            </li>
+                            <li>
+                                <a href="#strength" >strength</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#initForm" >initForm</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#populateForm" >populateForm</a>
+                            </li>
+                            <li>
+                                <a href="#receiveShouldDisplayChat" >receiveShouldDisplayChat</a>
+                            </li>
+                            <li>
+                                <a href="#sendMessage" >sendMessage</a>
+                            </li>
+                            <li>
+                                <a href="#startInpaint" >startInpaint</a>
+                            </li>
+                            <li>
+                                <a href="#updateValue" >updateValue</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(imageService: <a href="../injectables/ImageService.html" target="_self">ImageService</a>, generatorService: <a href="../injectables/GeneratorService.html" target="_self">GeneratorService</a>, generatorStorage: <a href="../injectables/GeneratorMessagesService.html" target="_self">GeneratorMessagesService</a>, router: Router)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:58</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>imageService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ImageService.html" target="_self" >ImageService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>generatorService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/GeneratorService.html" target="_self" >GeneratorService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>generatorStorage</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/GeneratorMessagesService.html" target="_self" >GeneratorMessagesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initForm"></a>
+                    <span class="name">
+                        <span ><b>initForm</b></span>
+                        <a href="#initForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>initForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="96"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:96</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="67"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="populateForm"></a>
+                    <span class="name">
+                        <span ><b>populateForm</b></span>
+                        <a href="#populateForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>populateForm(message: <a href="../interfaces/GeneratorMessage.html" target="_self">GeneratorMessage</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="126"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:126</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="../interfaces/GeneratorMessage.html" target="_self" >GeneratorMessage</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="receiveShouldDisplayChat"></a>
+                    <span class="name">
+                        <span ><b>receiveShouldDisplayChat</b></span>
+                        <a href="#receiveShouldDisplayChat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>receiveShouldDisplayChat(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="108"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendMessage"></a>
+                    <span class="name">
+                        <span ><b>sendMessage</b></span>
+                        <a href="#sendMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendMessage()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="138"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startInpaint"></a>
+                    <span class="name">
+                        <span ><b>startInpaint</b></span>
+                        <a href="#startInpaint"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>startInpaint(image: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:112</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>image</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateValue"></a>
+                    <span class="name">
+                        <span ><b>updateValue</b></span>
+                        <a href="#updateValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateValue(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="containerRef"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>containerRef</b></span>
+                        <a href="#containerRef"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ElementRef</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;messagesContainer&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generatorForm"></a>
+                    <span class="name">
+                        <span ><b>generatorForm</b></span>
+                        <a href="#generatorForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="image"></a>
+                    <span class="name">
+                        <span ><b>image</b></span>
+                        <a href="#image"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="messages"></a>
+                    <span class="name">
+                        <span ><b>messages</b></span>
+                        <a href="#messages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/GeneratorMessage.html" target="_self" >GeneratorMessage[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="noImages"></a>
+                    <span class="name">
+                        <span ><b>noImages</b></span>
+                        <a href="#noImages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showChat"></a>
+                    <span class="name">
+                        <span ><b>showChat</b></span>
+                        <a href="#showChat"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showParameters"></a>
+                    <span class="name">
+                        <span ><b>showParameters</b></span>
+                        <a href="#showParameters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="steps"></a>
+                    <span class="name">
+                        <span ><b>steps</b></span>
+                        <a href="#steps"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>25</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="strength"></a>
+                    <span class="name">
+                        <span ><b>strength</b></span>
+                        <a href="#strength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>8</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/components/generator-page/generator-page.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {Component, ElementRef, OnChanges, OnInit, SimpleChanges, ViewChild} from &#x27;@angular/core&#x27;;
+import {NgClass, NgForOf, NgIf} from &quot;@angular/common&quot;;
+import {MatFormField, MatHint, MatLabel, MatSuffix} from &quot;@angular/material/form-field&quot;;
+import {MatIcon} from &quot;@angular/material/icon&quot;;
+import {MatInput} from &quot;@angular/material/input&quot;;
+import {Router, RouterLink} from &quot;@angular/router&quot;;
+import {MatButton} from &quot;@angular/material/button&quot;;
+import {MatTooltip} from &quot;@angular/material/tooltip&quot;;
+import {ImageService} from &quot;../../services/image.service&quot;;
+import {ChatComponent} from &quot;../chat/chat.component&quot;;
+import {ChatLabelComponent} from &quot;../chat-label/chat-label.component&quot;;
+import {ChatAssistantComponent} from &quot;../chat-assistant/chat-assistant.component&quot;;
+import {DownloadableImageComponent} from &quot;../downloadable-image/downloadable-image.component&quot;;
+import {MatDialog} from &quot;@angular/material/dialog&quot;;
+import {GeneratorMessage} from &quot;../../models/GeneratorMessage&quot;;
+import {FormControl, FormGroup, ReactiveFormsModule} from &quot;@angular/forms&quot;;
+import {GeneratorService} from &quot;../../services/Generator.service&quot;;
+import {GeneratorMessagesService} from &quot;../../services/generatorMessages.service&quot;;
+
+@Component({
+  selector: &#x27;app-generator-page&#x27;,
+  standalone: true,
+  imports: [
+    RouterLink,
+    MatFormField,
+    MatInput,
+    MatIcon,
+    MatHint,
+    MatLabel,
+    MatButton,
+    MatSuffix,
+    NgIf,
+    NgClass,
+    MatTooltip,
+    ChatComponent,
+    ChatLabelComponent,
+    ChatAssistantComponent,
+    DownloadableImageComponent,
+    NgForOf,
+    ReactiveFormsModule
+  ],
+  templateUrl: &#x27;./generator-page.component.html&#x27;,
+  styleUrl: &#x27;./generator-page.component.css&#x27;
+})
+export class GeneratorPageComponent implements OnInit {
+  showParameters: boolean &#x3D; false;
+  showChat: boolean &#x3D; false;
+  image: string &#x3D; &#x27;&#x27;;
+  isLoading: boolean &#x3D; true;
+
+  noImages: number &#x3D; 1;
+  strength: number &#x3D; 8;
+  steps: number &#x3D; 25;
+
+  generatorForm: FormGroup;
+
+  messages: GeneratorMessage[] &#x3D; []
+  @ViewChild(&#x27;messagesContainer&#x27;) containerRef: ElementRef;
+
+  constructor(private imageService: ImageService,
+              private generatorService: GeneratorService,
+              private generatorStorage: GeneratorMessagesService,
+              private router: Router) {
+    this.image &#x3D; imageService.image;
+  }
+
+  ngOnInit() {
+    this.initForm();
+
+    this.generatorStorage.messages$.subscribe(
+      messages &#x3D;&gt; {
+        this.messages &#x3D; messages;
+
+        const promptFormControl &#x3D; this.generatorForm.get(&#x27;prompt&#x27;);
+        if (!this.messages[this.messages.length - 1].images || this.messages[this.messages.length - 1].images?.length &#x3D;&#x3D;&#x3D; 0) {
+          if (promptFormControl) {
+            promptFormControl.disable();
+          }
+          this.isLoading &#x3D; true;
+        } else {
+          if (promptFormControl) {
+            promptFormControl.enable();
+          }
+          this.isLoading &#x3D; false;
+        }
+
+
+      }
+    );
+
+    setTimeout(() &#x3D;&gt; {
+      this.containerRef.nativeElement.scrollTop &#x3D; this.containerRef.nativeElement.scrollHeight;
+    }, 1)
+  }
+
+  initForm() {
+    this.generatorForm &#x3D; new FormGroup({
+      prompt: new FormControl(&#x27;&#x27;),
+      negative_prompt: new FormControl(&#x27;&#x27;),
+      num_images_per_prompt: new FormControl(this.noImages),
+      strength: new FormControl(&#x27;&#x27;),
+      steps: new FormControl({value: &#x27;&#x27;, disabled: false}),
+      seed: new FormControl({value: &#x27;&#x27;, disabled: false}),
+    });
+  }
+
+
+  receiveShouldDisplayChat(value: boolean) {
+    this.showChat &#x3D; value;
+  }
+
+  startInpaint(image: string) {
+    this.imageService.setImageData(image);
+    this.router.navigate([&#x27;/inpainting&#x27;], {state: {fromAllowedPage: true}});
+  }
+
+  updateValue(event: any, index: number) {
+    if (index &#x3D;&#x3D; 1)
+      this.noImages &#x3D; event.target.value!
+    else if (index &#x3D;&#x3D; 2)
+      this.strength &#x3D; event.target.value!;
+    else if (index &#x3D;&#x3D; 3)
+      this.steps &#x3D; event.target.value!;
+  }
+
+  populateForm(message: GeneratorMessage) {
+    this.noImages &#x3D; message.num_images_per_prompt!;
+    this.generatorForm &#x3D; new FormGroup({
+      prompt: new FormControl(message.prompt),
+      negative_prompt: new FormControl(message.negative_prompt),
+      num_images_per_prompt: new FormControl(message.num_images_per_prompt),
+      strength: new FormControl(&#x27;&#x27;),
+      steps: new FormControl({value: &#x27;&#x27;, disabled: false}),
+      seed: new FormControl({value: &#x27;&#x27;, disabled: false}),
+    });
+  }
+
+  sendMessage() {
+    const formData &#x3D; this.generatorForm.value
+    console.log(formData)
+    const message &#x3D; {
+      isGenerator: false,
+      prompt: formData.prompt,
+      num_images_per_prompt: formData.num_images_per_prompt
+    }
+    this.generatorStorage.addMessage(message)
+    this.initForm()
+    const promptFormControl &#x3D; this.generatorForm.get(&#x27;prompt&#x27;);
+    if (promptFormControl) {
+      promptFormControl.disable();
+    }
+
+    setTimeout(() &#x3D;&gt; {
+      this.containerRef.nativeElement.scrollTop &#x3D; this.containerRef.nativeElement.scrollHeight;
+    }, 0)
+
+    let generator_response &#x3D; {
+      isGenerator: true,
+      images: []
+    }
+    this.generatorStorage.addMessage(generator_response)
+
+    this.generatorService.generate_images(message).pipe().subscribe(response &#x3D;&gt; {
+      const generated_images &#x3D; response[&#x27;image&#x27;].map((img: string) &#x3D;&gt; &#x27;data:image/jpeg;base64,&#x27; + img);
+      const message &#x3D; {
+        isGenerator: true,
+        prompt: formData.prompt,
+        images: generated_images
+      }
+      this.generatorStorage.removeLast()
+      this.generatorStorage.addMessage(message)
+
+      this.isLoading &#x3D; false;
+
+      const promptFormControl &#x3D; this.generatorForm.get(&#x27;prompt&#x27;);
+      if (promptFormControl) {
+        promptFormControl.enable();
+      }
+
+      setTimeout(() &#x3D;&gt; {
+        this.containerRef.nativeElement.scrollTop &#x3D; this.containerRef.nativeElement.scrollHeight;
+      }, 1)
+    })
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;app-chat-label [shouldDisplay]&#x3D;&quot;!showChat &amp;&amp; !showParameters&quot;
+                (shouldDisplayChatEvent)&#x3D;&quot;receiveShouldDisplayChat($event)&quot;&gt;&lt;/app-chat-label&gt;
+&lt;div class&#x3D;&quot;overlay&quot;&gt;
+  &lt;div class&#x3D;&quot;content-page&quot; [ngClass]&#x3D;&quot;{&#x27;isChatDisplayed&#x27;:showChat || showParameters}&quot;&gt;
+    &lt;div class&#x3D;&quot;generator-container-chat&quot;&gt;
+      &lt;div class&#x3D;&quot;generator-chat&quot;&gt;
+        &lt;div #messagesContainer class&#x3D;&quot;generator-messages&quot;&gt;
+          &lt;div *ngFor&#x3D;&quot;let message of messages&quot;&gt;
+            &lt;div *ngIf&#x3D;&quot;!message.isGenerator&quot;&gt;
+              &lt;div class&#x3D;&quot;generator-header-message&quot;&gt;
+                &lt;div class&#x3D;&quot;generator-profile-icon&quot;&gt;
+                  &lt;i class&#x3D;&quot;bi bi-text-wrap&quot;&gt;&lt;/i&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;generator-profile-name&quot;&gt;
+                  Prompt
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;p class&#x3D;&quot;generator-user-massage&quot;&gt;{{message.prompt}} &amp;nbsp; &amp;nbsp; &lt;i class&#x3D;&quot;bi bi-pencil-square&quot; (click)&#x3D;&quot;populateForm(message)&quot;&gt;&lt;/i&gt;&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;message.isGenerator&quot;&gt;
+              &lt;div class&#x3D;&quot;generator-header-message&quot;&gt;
+
+                &lt;div class&#x3D;&quot;generator-profile-icon&quot;&gt;
+                  &lt;i class&#x3D;&quot;bi bi-stars&quot;&gt;&lt;/i&gt;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;generator-profile-name&quot;&gt;
+                  Wallscape Generator
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;generated-images&quot;&gt;
+                &lt;img src&#x3D;&quot;assets/images/loading-generating.gif&quot; *ngIf&#x3D;&quot;message.images?.length&#x3D;&#x3D;0&quot;&gt;
+                &lt;div class&#x3D;&quot;generated-image-container&quot; *ngFor&#x3D;&quot;let img of message.images&quot;
+                     [ngClass]&#x3D;&quot;{&#x27;isLoading&#x27;:message.images?.length&#x3D;&#x3D;0}&quot;&gt;
+                  &lt;app-downloadable-image [image]&#x3D;&quot;img&quot;/&gt;
+                  &lt;button mat-button class&#x3D;&quot;inpainting-button&quot; (click)&#x3D;&quot;startInpaint(img)&quot;&gt;Inpaint this photo&lt;/button&gt;
+                &lt;/div&gt;
+
+              &lt;/div&gt;
+
+              &lt;div *ngIf&#x3D;&quot;message.images?.length!&#x3D;0&quot;&gt;
+                &lt;div class&#x3D;&quot;generator-massage-param&quot;&gt;These images was generated with following parameters:&lt;/div&gt;
+                &lt;div class&#x3D;&quot;generator-massage-param&quot;&gt;&lt;strong&gt;Negative prompt: &lt;/strong&gt; &quot;{{message.negative_prompt}}&quot;
+                &lt;/div&gt;
+                &lt;div class&#x3D;&quot;generator-massage-param&quot;&gt;&lt;strong&gt;Strength: &lt;/strong&gt;{{message.strength}}&lt;/div&gt;
+                &lt;div class&#x3D;&quot;generator-massage-param&quot;&gt;&lt;strong&gt;Steps: &lt;/strong&gt;{{message.steps}}&lt;/div&gt;
+                &lt;div class&#x3D;&quot;generator-massage-param&quot;&gt;&lt;strong&gt;Seed: &lt;/strong&gt;{{message.seed}}&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;generator-send-message&quot; [formGroup]&#x3D;&quot;generatorForm&quot;&gt;
+          &lt;mat-form-field style&#x3D;&quot;width: 100%; height: 80px&quot;&gt;
+            &lt;input matInput autocomplete&#x3D;&quot;off&quot;
+                   [formControlName]&#x3D;&quot;&#x27;prompt&#x27;&quot;
+                   placeholder&#x3D;&quot;Enter a brief description of the image you&#x27;d like to see&quot; (keyup.enter)&#x3D;sendMessage()&gt;
+            &lt;mat-icon matSuffix style&#x3D;&quot;width: 28px;height: 28px&quot;
+                      (click)&#x3D;&quot;showChat&#x3D;false; showParameters&#x3D;!showParameters&quot;
+                      matTooltip&#x3D;&quot;Get help writing prompts&quot;&gt;&lt;i class&#x3D;&quot;bi bi-sliders&quot;&gt;&lt;/i&gt;
+            &lt;/mat-icon&gt;
+            &lt;mat-icon matSuffix
+                      style&#x3D;&quot;width: 28px;height: 28px&quot;
+                      (click)&#x3D;&quot;showParameters&#x3D;false; showChat&#x3D;!showChat&quot;
+                      matTooltip&#x3D;&quot;Get help writing prompts&quot;&gt;&lt;i class&#x3D;&quot;bi bi-robot&quot;&gt;&lt;/i&gt;
+            &lt;/mat-icon&gt;
+            &lt;mat-icon matSuffix (click)&#x3D;&quot;sendMessage()&quot;&gt;send&lt;/mat-icon&gt;
+          &lt;/mat-form-field&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;assistant-parameters-container&quot; *ngIf&#x3D;&quot;showChat&quot;&gt;
+      &lt;app-chat-assistant [showChat]&#x3D;&quot;showChat&quot;
+                          (shouldDisplayChatEvent)&#x3D;&quot;receiveShouldDisplayChat($event)&quot;&gt;&lt;/app-chat-assistant&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;assistant-parameters-container&quot; *ngIf&#x3D;&quot;showParameters&quot; style&#x3D;&quot;margin-top: 1.5%&quot;
+         [formGroup]&#x3D;&quot;generatorForm&quot;&gt;
+      &lt;div class&#x3D;&quot;parameters&quot; *ngIf&#x3D;&quot;showParameters&quot;&gt;
+        &lt;mat-icon
+          style&#x3D;&quot;margin-left: 95%; margin-top: 20px; margin-bottom: -20px&quot;
+          (click)&#x3D;&quot;showParameters&#x3D;false&quot;&gt;close
+        &lt;/mat-icon&gt;
+        &lt;h1&gt; Parameters&lt;/h1&gt;
+        &lt;div class&#x3D;&quot;parameters-container&quot;&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Negative Prompt
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;mat-form-field style&#x3D;&quot;width: 98%; margin-top: 10px&quot; appearance&#x3D;&quot;fill&quot;&gt;
+            &lt;input matInput autocomplete&#x3D;&quot;off&quot; placeholder&#x3D;&quot;Enter a prompt&quot;&gt;
+          &lt;/mat-form-field&gt;
+
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Number of Images
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;param-slider&quot;&gt;
+            &lt;input class&#x3D;&quot;range-slider__range slider&quot; type&#x3D;&quot;range&quot; (input)&#x3D;&quot;updateValue($event,1)&quot;
+                   [value]&#x3D;&quot;noImages&quot; min&#x3D;&quot;0&quot;
+                   [formControlName]&#x3D;&quot;&#x27;num_images_per_prompt&#x27;&quot;
+                   max&#x3D;&quot;4&quot;&gt;
+            &lt;span class&#x3D;&quot;range-slider__value slide-value&quot;&gt;{{ noImages }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Strength
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;param-slider&quot;&gt;
+            &lt;input class&#x3D;&quot;range-slider__range slider&quot; type&#x3D;&quot;range&quot; (input)&#x3D;&quot;updateValue($event,2)&quot;
+                   [value]&#x3D;&quot;strength&quot; min&#x3D;&quot;0&quot;
+                   max&#x3D;&quot;20&quot;&gt;
+            &lt;span class&#x3D;&quot;range-slider__value slide-value&quot;&gt;{{ strength }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Steps
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;param-slider&quot;&gt;
+            &lt;input class&#x3D;&quot;range-slider__range slider&quot; type&#x3D;&quot;range&quot; (input)&#x3D;&quot;updateValue($event,3)&quot;
+                   [value]&#x3D;&quot;steps&quot; min&#x3D;&quot;0&quot;
+                   max&#x3D;&quot;20&quot;&gt;
+            &lt;span class&#x3D;&quot;range-slider__value slide-value&quot;&gt;{{ steps }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;header-param&quot;&gt;
+            &lt;div class&#x3D;&quot;header-param-name&quot;&gt;
+              Seed
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;header-param-icon&quot;&gt;
+              &lt;i class&#x3D;&quot;bi bi-info-circle&quot;
+                 matTooltip&#x3D;&quot;Info about the action Info about the action Info about the action Info about the action&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;mat-form-field style&#x3D;&quot;width: 98%; margin-top: 10px&quot; appearance&#x3D;&quot;fill&quot;&gt;
+            &lt;input matInput autocomplete&#x3D;&quot;off&quot;&gt;
+          &lt;/mat-form-field&gt;
+
+
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><app-chat-label [shouldDisplay]="!showChat && !showParameters"                (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-label><div class="overlay">  <div class="content-page" [ngClass]="{\'isChatDisplayed\':showChat || showParameters}">    <div class="generator-container-chat">      <div class="generator-chat">        <div #messagesContainer class="generator-messages">          <div *ngFor="let message of messages">            <div *ngIf="!message.isGenerator">              <div class="generator-header-message">                <div class="generator-profile-icon">                  <i class="bi bi-text-wrap"></i>                </div>                <div class="generator-profile-name">                  Prompt                </div>              </div>              <p class="generator-user-massage">{{message.prompt}} &nbsp; &nbsp; <i class="bi bi-pencil-square" (click)="populateForm(message)"></i></p>            </div>            <div *ngIf="message.isGenerator">              <div class="generator-header-message">                <div class="generator-profile-icon">                  <i class="bi bi-stars"></i>                </div>                <div class="generator-profile-name">                  Wallscape Generator                </div>              </div>              <div class="generated-images">                <img src="assets/images/loading-generating.gif" *ngIf="message.images?.length==0">                <div class="generated-image-container" *ngFor="let img of message.images"                     [ngClass]="{\'isLoading\':message.images?.length==0}">                  <app-downloadable-image [image]="img"/>                  <button mat-button class="inpainting-button" (click)="startInpaint(img)">Inpaint this photo</button>                </div>              </div>              <div *ngIf="message.images?.length!=0">                <div class="generator-massage-param">These images was generated with following parameters:</div>                <div class="generator-massage-param"><strong>Negative prompt: </strong> "{{message.negative_prompt}}"                </div>                <div class="generator-massage-param"><strong>Strength: </strong>{{message.strength}}</div>                <div class="generator-massage-param"><strong>Steps: </strong>{{message.steps}}</div>                <div class="generator-massage-param"><strong>Seed: </strong>{{message.seed}}</div>              </div>            </div>          </div>        </div>        <div class="generator-send-message" [formGroup]="generatorForm">          <mat-form-field style="width: 100%; height: 80px">            <input matInput autocomplete="off"                   [formControlName]="\'prompt\'"                   placeholder="Enter a brief description of the image you\'d like to see" (keyup.enter)=sendMessage()>            <mat-icon matSuffix style="width: 28px;height: 28px"                      (click)="showChat=false; showParameters=!showParameters"                      matTooltip="Get help writing prompts"><i class="bi bi-sliders"></i>            </mat-icon>            <mat-icon matSuffix                      style="width: 28px;height: 28px"                      (click)="showParameters=false; showChat=!showChat"                      matTooltip="Get help writing prompts"><i class="bi bi-robot"></i>            </mat-icon>            <mat-icon matSuffix (click)="sendMessage()">send</mat-icon>          </mat-form-field>        </div>      </div>    </div>    <div class="assistant-parameters-container" *ngIf="showChat">      <app-chat-assistant [showChat]="showChat"                          (shouldDisplayChatEvent)="receiveShouldDisplayChat($event)"></app-chat-assistant>    </div>    <div class="assistant-parameters-container" *ngIf="showParameters" style="margin-top: 1.5%"         [formGroup]="generatorForm">      <div class="parameters" *ngIf="showParameters">        <mat-icon          style="margin-left: 95%; margin-top: 20px; margin-bottom: -20px"          (click)="showParameters=false">close        </mat-icon>        <h1> Parameters</h1>        <div class="parameters-container">          <div class="header-param">            <div class="header-param-name">              Negative Prompt            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <mat-form-field style="width: 98%; margin-top: 10px" appearance="fill">            <input matInput autocomplete="off" placeholder="Enter a prompt">          </mat-form-field>          <div class="header-param">            <div class="header-param-name">              Number of Images            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <div class="param-slider">            <input class="range-slider__range slider" type="range" (input)="updateValue($event,1)"                   [value]="noImages" min="0"                   [formControlName]="\'num_images_per_prompt\'"                   max="4">            <span class="range-slider__value slide-value">{{ noImages }}</span>          </div>          <div class="header-param">            <div class="header-param-name">              Strength            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <div class="param-slider">            <input class="range-slider__range slider" type="range" (input)="updateValue($event,2)"                   [value]="strength" min="0"                   max="20">            <span class="range-slider__value slide-value">{{ strength }}</span>          </div>          <div class="header-param">            <div class="header-param-name">              Steps            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <div class="param-slider">            <input class="range-slider__range slider" type="range" (input)="updateValue($event,3)"                   [value]="steps" min="0"                   max="20">            <span class="range-slider__value slide-value">{{ steps }}</span>          </div>          <div class="header-param">            <div class="header-param-name">              Seed            </div>            <div class="header-param-icon">              <i class="bi bi-info-circle"                 matTooltip="Info about the action Info about the action Info about the action Info about the action"></i>            </div>          </div>          <mat-form-field style="width: 98%; margin-top: 10px" appearance="fill">            <input matInput autocomplete="off">          </mat-form-field>        </div>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ChatAssistantComponent', 'selector': 'app-chat-assistant'},{'name': 'ChatComponent', 'selector': 'app-chat'},{'name': 'ChatLabelComponent', 'selector': 'app-chat-label'},{'name': 'DesignDetailsComponent', 'selector': 'app-design-details'},{'name': 'DesignsComponent', 'selector': 'app-designs'},{'name': 'DownloadableImageComponent', 'selector': 'app-downloadable-image'},{'name': 'GeneratorPageComponent', 'selector': 'app-generator-page'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'ImageModalComponent', 'selector': 'app-image-modal'},{'name': 'InitImageComponent', 'selector': 'app-init-image'},{'name': 'InitImageComponent2', 'selector': 'app-init-image'},{'name': 'InpaintingStepperComponent', 'selector': 'app-inpainting-stepper'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MenuComponent', 'selector': 'app-menu'},{'name': 'NavBarComponent', 'selector': 'app-nav-bar'},{'name': 'RegisterComponent', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'GeneratorPageComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'GeneratorPageComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
